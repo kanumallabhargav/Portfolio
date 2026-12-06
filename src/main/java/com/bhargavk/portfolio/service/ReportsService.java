@@ -1,5 +1,6 @@
 package com.bhargavk.portfolio.service;
 
+import com.bhargavk.portfolio.dto.CurrentMonthOverviewDTO;
 import com.bhargavk.portfolio.dto.CurrentWeekGainsDTO;
 import com.bhargavk.portfolio.dto.CurrentWeekSpendsDTO;
 import com.bhargavk.portfolio.entity.MonthlyStats;
@@ -124,5 +125,14 @@ public class ReportsService {
 
     public List<MonthlyStats> getMonthlyStats() {
         return monthlyStatsRepository.findAll();
+    }
+
+    public CurrentMonthOverviewDTO getCurrentMonthProgress() {
+        int currentGain = statsRepository.getWeeklyGain(DateUtils.getFirstDayOfCurrentMonth());
+        return new CurrentMonthOverviewDTO(
+                currentGain,
+                statsRepository.getWeeklySpent(DateUtils.getFirstDayOfCurrentMonth()),
+                (Constants.DAILY_LIMIT_VALUE * DateUtils.getTotalDays(DateUtils.getCurrentDate())) - currentGain
+        );
     }
 }

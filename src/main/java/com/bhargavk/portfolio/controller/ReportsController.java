@@ -1,5 +1,6 @@
 package com.bhargavk.portfolio.controller;
 
+import com.bhargavk.portfolio.dto.CurrentMonthOverviewDTO;
 import com.bhargavk.portfolio.dto.CurrentWeekGainsDTO;
 import com.bhargavk.portfolio.dto.CurrentWeekProgressDTO;
 import com.bhargavk.portfolio.dto.CurrentWeekSpendsDTO;
@@ -61,6 +62,13 @@ public class ReportsController {
     public ResponseEntity<List<MonthlyStats>> getMonthlyData() {
         return ResponseEntity.ok().body(
                 reportsService.getMonthlyStats()
+        );
+    }
+
+    @GetMapping("/current-month/progress")
+    public ResponseEntity<CurrentMonthOverviewDTO> getCurrentMonthProgress() {
+        return ResponseEntity.ok().body(
+                reportsService.getCurrentMonthProgress()
         );
     }
 }
