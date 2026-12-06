@@ -1089,6 +1089,7 @@ export default function PlayGround() {
 
       <div className="button-container2 flex gap-2">
         <button className="button-shadow px-5 py-2 rounded-full text-white ">Hello</button>
+        <button className="button-shadow px-5 py-2 rounded-full text-white ">Hello</button>
         <button className="button-shadow2 px-5 py-2 rounded-full text-white">Hello</button>
       </div>
 

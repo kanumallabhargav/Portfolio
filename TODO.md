@@ -24,3 +24,4 @@
   - ~~Monthly charts~~
 - ~~Reduce profile navigator size~~
 - ~~Workout routine~~
+- Passcode auth for gallery
