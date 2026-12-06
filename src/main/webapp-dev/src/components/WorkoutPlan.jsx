@@ -1,3 +1,167 @@
+import { useTheme } from "../context/ThemeContext";
+import { useAccentColor } from "../context/AccentColorContext";
+import accentColors from "../themes/accentColors";
+
 export default function WorkoutPlan() {
-    return <h1>From Workout plan</h1>
+    const { theme } = useTheme();
+    const { accentColor } = useAccentColor();
+    const accent = accentColors[accentColor][theme];
+
+    return <div className="text-center select-none">
+            <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent mb-5`}>PPL Split</p>
+            <div className="grid grid-cols-4 gap-5">
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Monday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">PUSH</p>
+                            <p className="text-xs font-thin">Chest, Shoulder, Tricep</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Incline DB Press</p>
+                        <p className={`bg-[${accent.foreground}]`}>Flat Chest Press</p>
+                        <p>Cable Fly</p>
+                        <p className={`bg-[${accent.foreground}]`}>Seated DB Shoulder Press</p>
+                        <p>Lat Raises</p>
+                        <p className={`bg-[${accent.foreground}]`}>Tricep Pushdown</p>
+                        <p>Overhead Rope Extension</p>
+                        <p className={`bg-[${accent.foreground}]`}>Forearm</p>
+                    </div>
+                </div>
+                
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Tuesday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">PULL</p>
+                            <p className="text-xs font-thin">Back, Rear Delts, Biceps</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Lat Pulldown</p>
+                        <p className={`bg-[${accent.foreground}]`}>Chest Supported Row</p>
+                        <p>Seated Cable Row</p>
+                        <p className={`bg-[${accent.foreground}]`}>Straight Arm Pulldown</p>
+                        <p>Face Pulls</p>
+                        <p className={`bg-[${accent.foreground}]`}>EZ Bar Curl</p>
+                        <p>Hammer Curl</p>
+                    </div>
+                </div>
+
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Wednesday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">LEGS</p>
+                            <p className="text-xs font-thin">Quad, Hamstring, Calf</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Squats</p>
+                        <p className={`bg-[${accent.foreground}]`}>Leg Press</p>
+                        <p>Romainian Deadlift</p>
+                        <p className={`bg-[${accent.foreground}]`}>Leg Curl</p>
+                        <p>Leg Extension</p>
+                        <p className={`bg-[${accent.foreground}]`}>Walking Lunges</p>
+                        <p>Standing Calf Raise</p>
+                        <p className={`bg-[${accent.foreground}]`}>Forearm</p>
+                    </div>
+                </div>
+
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Thursday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">PUSH</p>
+                            <p className="text-xs font-thin">Chest, Shoulder, Tricep</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Flat Barbell Bench</p>
+                        <p className={`bg-[${accent.foreground}]`}>Incline DB Press</p>
+                        <p>Pec Deck</p>
+                        <p className={`bg-[${accent.foreground}]`}>Machine Shoulder Press</p>
+                        <p>Cable Lat Raises</p>
+                        <p className={`bg-[${accent.foreground}]`}>Skull Crushers</p>
+                        <p>Rope Pushdown</p>
+                    </div>
+                </div>
+
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Friday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">PULL</p>
+                            <p className="text-xs font-thin">Back, Rear Delts, Biceps</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Pull Ups</p>
+                        <p className={`bg-[${accent.foreground}]`}>T-Bar Row</p>
+                        <p>One Arm DB Row</p>
+                        <p className={`bg-[${accent.foreground}]`}>Rear Delt Fly</p>
+                        <p>Shrugs</p>
+                        <p className={`bg-[${accent.foreground}]`}>Preacher Curl</p>
+                        <p>Incline DB Curl</p>
+                        <p className={`bg-[${accent.foreground}]`}>Forearm</p>
+                    </div>
+                </div>
+
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Saturday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">LEGS</p>
+                            <p className="text-xs font-thin">Quad, Hamstring, Calf</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Hack Squat</p>
+                        <p className={`bg-[${accent.foreground}]`}>Bulgarian Split Squat</p>
+                        <p>Hip Thrust</p>
+                        <p className={`bg-[${accent.foreground}]`}>Seated Leg Curl</p>
+                        <p>Abductions</p>
+                        <p className={`bg-[${accent.foreground}]`}>Adductions</p>
+                        <p>Seated Calk Raise</p>
+                    </div>
+                </div>
+
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg  bg-[${accent.foreground}]`}>
+                    <div className={`flex flex-col rounded-t-lg`}>
+                        <p  className={`pt-2`}>Sunday</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">REST</p>
+                            <p className="text-xs font-thin">Cardio, Walking</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>8k - 10k steps</p>
+                        <p>Stretching</p>
+                        <p>Mobility</p>
+                    </div>
+                </div>
+
+                <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
+                    <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
+                        <p  className={`pt-2`}>Curcuit</p>
+                        <div className="flex flex-col justify-center py-2">
+                            <p className="text-xs ">FULL BODY</p>
+                            <p className="text-xs font-thin">Chest, Bicep, Shoulder, Tricep, Lats, Legs</p>
+                        </div>
+                    </div>
+                    <div className={`flex flex-col even:py-1 mt-2 font-normal`}>
+                        <p>Leg Press</p>
+                        <p className={`bg-[${accent.foreground}]`}>Incline DB Press</p>
+                        <p>Lat Pulldown</p>
+                        <p className={`bg-[${accent.foreground}]`}>Romanian Deadlift</p>
+                        <p>Seated DB Shoulder Press</p>
+                        <p className={`bg-[${accent.foreground}]`}>Cable Seated Row</p>
+                        <p>Lat Raises</p>
+                        <p className={`bg-[${accent.foreground}]`}>EZ-Bar Curl</p>
+                        <p>Rope Tricep Pushdown</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 }

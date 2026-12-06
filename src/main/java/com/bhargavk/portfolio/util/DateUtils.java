@@ -2,6 +2,7 @@ package com.bhargavk.portfolio.util;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.IsoFields;
 import java.util.HashMap;
@@ -43,5 +44,14 @@ public class DateUtils {
         weekMap.put(Constants.SUNDAY, lastDay.format(formatter));
 
         return weekMap;
+    }
+
+    public static int getTotalDays(LocalDate date) {
+        return YearMonth.from(date).lengthOfMonth();
+    }
+
+    public static LocalDate getFirstDayOfCurrentMonth() {
+        return LocalDate.now()
+                .withDayOfMonth(1);
     }
 }
