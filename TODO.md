@@ -17,3 +17,10 @@
 - ~~Save success/failure - toast message~~
 - ~~BugFix: stats table last column too wide. Other cols clipping content~~
 - Research: FlyWay for DB scripts
+- Override default required field message
+- Monthly reports
+  - ~~History~~
+  - Current month progress
+  - Monthly charts
+- ~~Reduce profile navigator size~~
+- Workout routine 

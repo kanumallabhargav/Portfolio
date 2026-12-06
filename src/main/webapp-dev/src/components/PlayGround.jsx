@@ -5,7 +5,7 @@ import { useAccentColor } from "../context/AccentColorContext";
 import accentColors from "../themes/accentColors";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
-import { IconSuccess, IconFailure, IconCalc } from "../assets/static/Icons";
+import { IconFailure, IconCalc, IconGym, IconCharts } from "../assets/static/Icons";
 
 export default function PlayGround() {
   const { theme } = useTheme();
@@ -1097,6 +1097,11 @@ export default function PlayGround() {
       </div>
       <div className="mt-12">
         <button className="custom-shadow-one p-4 rounded-xl"><IconCalc theme={accent.accent}/></button>
+      </div>
+      <div className="mt-12 flex gap-5">
+        <IconCharts theme={accent.text} />
+        <IconCalc theme={accent.text} />
+        <IconGym theme={accent.text} />
       </div>
     </>
   )
