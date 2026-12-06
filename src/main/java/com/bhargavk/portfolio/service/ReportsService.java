@@ -2,7 +2,9 @@ package com.bhargavk.portfolio.service;
 
 import com.bhargavk.portfolio.dto.CurrentWeekGainsDTO;
 import com.bhargavk.portfolio.dto.CurrentWeekSpendsDTO;
+import com.bhargavk.portfolio.entity.MonthlyStats;
 import com.bhargavk.portfolio.entity.WeeklyStats;
+import com.bhargavk.portfolio.repository.MonthlyStatsRepository;
 import com.bhargavk.portfolio.repository.StatsRepository;
 import com.bhargavk.portfolio.repository.WeeklyStatsRepository;
 import com.bhargavk.portfolio.util.Constants;
@@ -26,6 +28,7 @@ public class ReportsService {
 
     private final WeeklyStatsRepository weeklyStatsRepository;
     private final StatsRepository statsRepository;
+    private final MonthlyStatsRepository monthlyStatsRepository;
 
     @Transactional
     public void updateWeeklyReport() {
@@ -117,5 +120,9 @@ public class ReportsService {
                         s.spent()
                 ))
                 .toList();
+    }
+
+    public List<MonthlyStats> getMonthlyStats() {
+        return monthlyStatsRepository.findAll();
     }
 }

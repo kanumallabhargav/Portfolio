@@ -271,7 +271,7 @@ export default function Reports() {
                     <div className="rounded-xl pt-4 pr-4 shadow-md">
                         <div className="flex justify-between items-center">
                             <p className={`border-l-2 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit border-l-red-400/40 shadow-md text-[${accent.text}]`}>Current Week Gains</p>
-                            <p>Average: <span className="font-semibold">{averageGain}</span></p>
+                            <p>Average: <span className="font-semibold">{averageGain.toFixed(1)}</span></p>
                         </div>
                         <ComposedChart
                             style={{ width: '100%', maxWidth: '700px', maxHeight: '70vh', aspectRatio: 1.618 }}
@@ -297,7 +297,7 @@ export default function Reports() {
                     <div className={`rounded-xl pt-4 pr-4 shadow-md`}>
                         <div className="flex justify-between items-center">
                             <p className={`border-l-2 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit border-l-red-400/40 shadow-md text-[${accent.text}]`}>Current Week Spends</p>
-                            <p>Average: <span className="font-semibold">{averageSpent}</span></p>
+                            <p>Average: <span className="font-semibold">{averageSpent.toFixed(1)}</span></p>
                         </div>
                         <ComposedChart
                             style={{ width: '100%', maxWidth: '700px', maxHeight: '70vh', aspectRatio: 1.618 }}

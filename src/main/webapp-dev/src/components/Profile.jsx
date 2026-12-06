@@ -116,7 +116,7 @@ export default function Profile() {
                     selectedTopic={selectedTopic}/>}
             </div>
             <div
-                className="mr-12 rounded-lg h-[20rem] w-24 flex flex-col items-center justify-around list-none shadow-2xl"
+                className="mr-12 rounded-full h-[10rem] w-10 flex flex-col items-center justify-around list-none shadow-2xl"
                 style={{backgroundColor: accent.foreground}}>
                 <ProfileButton clickHandler={() => clickHandler('about')}
                                isSelected={selectedTopic === 'about'}> <IconUser theme={selectedTopic === 'about'? accent.textInvert : accent.text}/></ProfileButton>

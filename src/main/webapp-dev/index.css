@@ -222,7 +222,7 @@ select {
     }
 }
 
-.nav-container button:hover {
+.hover-button:hover {
     transition-property: transform;
     transition-duration: 0.2s;
     transition-timing-function: ease-out;

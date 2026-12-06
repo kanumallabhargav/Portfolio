@@ -12,7 +12,7 @@ export default function ProfileButton({children, clickHandler, isSelected}) {
         <li>
             <button
                 onClick={clickHandler}
-                className={`h-12 w-12 rounded-lg 
+                className={`h-6 w-6 rounded-lg p-0.5
                 hover:bg-slate-300/90 
                 active:bg-slate-500 
                 flex flex-col items-center justify-center`}
