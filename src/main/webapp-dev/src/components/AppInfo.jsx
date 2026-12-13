@@ -1,236 +1,212 @@
-
-import {
-    ReactFlow,
-    Handle,
-    Position,
-    MarkerType
-} from '@xyflow/react';
-
-import '@xyflow/react/dist/style.css';
-import './AppInfo.css';
 import { useTheme } from '../context/ThemeContext';
+import accentColors from '../themes/accentColors';
+import { useAccentColor } from '../context/AccentColorContext';
 
-// Reusable node component
-function OrgNode({ data, type }) {
-    if (type === 'junction') {
-        return (
-            <div className="junction">
-                <Handle id="target-top" type="target" position={Position.Top} />
-                <Handle id="source-top" type="source" position={Position.Top} />
-
-                <Handle id="target-bottom" type="target" position={Position.Bottom} />
-                <Handle id="source-bottom" type="source" position={Position.Bottom} />
-
-                <Handle id="target-left" type="target" position={Position.Left} />
-                <Handle id="source-left" type="source" position={Position.Left} />
-
-                <Handle id="target-right" type="target" position={Position.Right} />
-                <Handle id="source-right" type="source" position={Position.Right} />
-            </div>
-        );
+const tables = [
+    {
+        id: "application",
+        name: "Application",
+        x: 700,
+        y: 20,
+        columns: [
+            { name: "Java", type: "Backend" },
+            { name: "React UI", type: "Frontend" }
+        ]
+    },
+    {
+        id: "backend",
+        name: "Backend",
+        x: 400,
+        y: 170,
+        columns: [
+            { name: "Java", type: "21" },
+            { name: "MultiThreaded" },
+            { name: "Gradle", type: "9.5" }
+        ]
+    },
+    {
+        id: "framework",
+        name: "Framework",
+        x: 400,
+        y: 500,
+        columns: [
+            { name: "Spring", type: "7" },
+            { name: "Springboot", type: "4.1.1" },
+            { name: "AOP" },
+            { name: "Rest API" }
+        ]
+    },
+    {
+        id: "orm",
+        name: "ORM",
+        x: 100,
+        y: 500,
+        columns: [
+            { name: "Hibernate", type: "6" },
+            { name: "JPARepository" }
+        ]
+    },
+    {
+        id: "database",
+        name: "Database",
+        x: 100,
+        y: 300,
+        columns: [
+            { name: "relational" },
+            { name: "MySQL", type: "8" }
+        ]
+    },
+    {
+        id: "frontend",
+        name: "Frontend",
+        x: 1000,
+        y: 170,
+        columns: [
+            { name: "React", type: "19" },
+            { name: "Node", type: "24" },
+            { name: "NPM", type: "11" },
+            { name: "Vite", type: "6" }
+        ]
+    },
+    {
+        id: "rendering",
+        name: "Rendering",
+        x: 1000,
+        y: 500,
+        columns: [
+            { name: "JSX" },
+            { name: "Axios" },
+            { name: "Router" }
+        ]
+    },
+    {
+        id: "styling",
+        name: "Styling",
+        x: 1300,
+        y: 500,
+        columns: [
+            { name: "Tailwind", type: "4" },
+            { name: "CSS", type: "3" }
+        ]
     }
+];
 
-    const isCompany = type === 'company';
+const connections = [
+    {
+        id: 1,
+        path: "M800 150 V250 H610"
+    },
+    {
+        id: 2,
+        path: "M800 150 V250 H990"
+    },
+    {
+        id: 3,
+        path: "M1100 380 V490"
+    },
+    {
+        id: 4,
+        path: "M1208 580 H1290"
+    },
+    {
+        id: 5,
+        path: "M500 340 V490"
+    },
+    {
+        id: 6,
+        path: "M200 495 V435"
+    },
+    {
+        id: 7,
+        path: "M395 570 H310"
+    }
+];
 
+function StackTable({ table }) {
+    const { theme } = useTheme();
     return (
-        <div className={`org-node ${isCompany ? 'company-node' : ''}`}>
-            {isCompany ? (
-                <>
-                    <Handle
-                        id="source-bottom"
-                        type="source"
-                        position={Position.Bottom}
-                    />
-                    {data.label}
-                </>
-            ) : (
-                <>
-                    <Handle
-                        id="source-right"
-                        type="source"
-                        position={Position.Right}
-                    />
+        <div
+            className={`absolute w-[200px] rounded-lg
+                       border 
+                       ${theme === 'light' ? 'bg-slate-300 border-slate-100' : 'bg-slate-800 text-zinc-300 border-slate-900'} shadow-lg`}
+            style={{
+                left: table.x,
+                top: table.y
+            }}
+        >
+            <div className={`${theme === 'light' ? 'bg-slate-300' : 'bg-slate-700'} rounded p-3 font-bold`}>
+                {table.name}
+            </div>
 
-                    <Handle
-                        id="target-left"
-                        type="target"
-                        position={Position.Left}
-                    />
+            {table.columns.map((column, index) => (
+                <div
+                    key={index}
+                    className={`flex justify-between gap-2
+                               px-3 py-2 text-sm
+                               border-t ${theme === 'light' ? 'border-slate-800' : 'border-slate-500'}`}
+                >
+                    <span>
+                        {column.name}
+                    </span>
 
-                    {data.label}
-                </>
-            )}
+                    <span className={`${theme === 'light' ? 'text-slate-800' : 'text-slate-200'} font-semibold`}>
+                        {column.type}
+                    </span>
+                </div>
+            ))}
         </div>
     );
 }
 
-const nodeTypes = {
-    company: OrgNode,
-    department: OrgNode,
-    junction: OrgNode
-};
-
-// Departments
-const leftDepartments = [
-    'Java',
-    'Springboot',
-    'Rest API',
-    'Gradle',
-    'Hibernate',
-    'MySQL'
-];
-
-const rightDepartments = [
-    'React',
-    'JSX',
-    'Axios',
-    'Tailwind CSS',
-    'Vite'
-];
-
-// Create nodes
-const nodes = [
-    // Company
-    {
-        id: 'company',
-        type: 'company',
-        position: { x: 650, y: 30 },
-        data: { label: 'Application' }
-    },
-
-    // Main horizontal junction
-    {
-        id: 'center',
-        type: 'junction',
-        position: { x: 759, y: 170 },
-        data: {}
-    },
-
-    // Left vertical spine junctions
-    ...leftDepartments.map((_, i) => ({
-        id: `left-${i}`,
-        type: 'junction',
-        position: { x: 420, y: 170 + (i * 90) },
-        data: {}
-    })),
-
-    // Right vertical spine junctions
-    ...rightDepartments.map((_, i) => ({
-        id: `right-${i}`,
-        type: 'junction',
-        position: { x: 1110, y: 170 + (i * 100) },
-        data: {}
-    })),
-
-    // Left department boxes
-    ...leftDepartments.map((label, i) => ({
-        id: `dept-left-${i}`,
-        type: 'department',
-        position: { x: 50, y: 140 + (i * 90) },
-        data: { label }
-    })),
-
-    // Right department boxes
-    ...rightDepartments.map((label, i) => ({
-        id: `dept-right-${i}`,
-        type: 'department',
-        position: { x: 1220, y: 140 + (i * 100) },
-        data: { label }
-    }))
-];
-
-// Create connections
-const edges = [
-    // Company to center
-    {
-        id: 'company-center',
-        source: 'company',
-        sourceHandle: 'source-bottom',
-        target: 'center',
-        targetHandle: 'target-top'
-    },
-
-    // Center to left and right spines
-    {
-        id: 'center-left',
-        source: 'center',
-        sourceHandle: 'source-left',
-        target: 'left-0',
-        targetHandle: 'target-right'
-    },
-    {
-        id: 'center-right',
-        source: 'center',
-        sourceHandle: 'source-right',
-        target: 'right-0',
-        targetHandle: 'target-left'
-    },
-
-    // Left vertical spine
-    ...leftDepartments.slice(1).map((_, i) => ({
-        id: `left-spine-${i}`,
-        source: `left-${i}`,
-        sourceHandle: 'source-bottom',
-        target: `left-${i + 1}`,
-        targetHandle: 'target-top'
-    })),
-
-    // Right vertical spine
-    ...rightDepartments.slice(1).map((_, i) => ({
-        id: `right-spine-${i}`,
-        source: `right-${i}`,
-        sourceHandle: 'source-bottom',
-        target: `right-${i + 1}`,
-        targetHandle: 'target-top'
-    })),
-
-    // Left departments connected to spine
-    ...leftDepartments.map((_, i) => ({
-        id: `left-dept-${i}`,
-        source: `dept-left-${i}`,
-        sourceHandle: 'source-right',
-        target: `left-${i}`,
-        targetHandle: 'target-left'
-    })),
-
-    // Right departments connected to spine
-    ...rightDepartments.map((_, i) => ({
-        id: `right-dept-${i}`,
-        source: `right-${i}`,
-        sourceHandle: 'source-right',
-        target: `dept-right-${i}`,
-        targetHandle: 'target-left'
-    }))
-].map(edge => ({
-    ...edge,
-    type: 'straight',
-    style: {
-        stroke: 'var(--chart-line, #888)',
-        strokeWidth: 1
-    }
-}));
-
 export default function AppInfo() {
     const { theme } = useTheme();
+    const { accentColor } = useAccentColor();
+    const accent = accentColors[accentColor][theme];
     return (
-        <div className={`org-chart-wrapper ${theme === 'dark' ? `dark` : undefined}`}>
-            <div className="org-chart-canvas">
-                <ReactFlow
-                    nodes={nodes}
-                    edges={edges}
-                    nodeTypes={nodeTypes}
-                    fitView
-                    fitViewOptions={{ padding: 0.05 }}
-                    nodesDraggable={false}
-                    nodesConnectable={false}
-                    elementsSelectable={false}
-                    nodesFocusable={false}
-                    edgesFocusable={false}
-                    panOnDrag={false}
-                    zoomOnScroll={false}
-                    zoomOnDoubleClick={false}
-                    proOptions={{ hideAttribution: true }}
-                />
+        <div className={`w-full overflow-auto ring-4 ring-[${accent.foreground}]
+                        ${theme === 'light' ? 'bg-app-info-light' : 'bg-app-info-dark'} rounded-xl`}>
+
+            <div className="relative w-[1300px] h-[800px]">
+
+                <svg className="absolute inset-0 w-full h-full
+                                pointer-events-none">
+
+                    <defs>
+                        <marker
+                            id="arrow"
+                            markerWidth="10"
+                            markerHeight="10"
+                            refX="8"
+                            refY="3"
+                            orient="auto"
+                        >
+                            <path
+                                d="M0,0 L0,6 L9,3 z"
+                                fill={accent.accent}
+                            />
+                        </marker>
+                    </defs>
+
+                    {connections.map(connection => (
+                        <path
+                            key={connection.id}
+                            d={connection.path}
+                            fill="none"
+                            stroke={accent.accent}
+                            strokeWidth="2"
+                            markerEnd="url(#arrow)"
+                        />
+                    ))}
+
+                </svg>
+
+                {tables.map(table => (
+                    <StackTable
+                        key={table.id}
+                        table={table}
+                    />
+                ))}
+
             </div>
         </div>
     );

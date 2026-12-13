@@ -39,4 +39,10 @@ public class Stats {
 
     @Column(name = "comments")
     private String comments;
+
+    @Column(name = "active")
+    private Integer active;
+
+    @Column(name = "star")
+    public Integer star;
 }

@@ -1,9 +1,9 @@
 package com.bhargavk.portfolio.service;
 
+import com.bhargavk.portfolio.dto.AddStatRequestDTO;
 import com.bhargavk.portfolio.dto.CurrentVitalsDTO;
 import com.bhargavk.portfolio.dto.HistoryDTO;
 import com.bhargavk.portfolio.entity.History;
-import com.bhargavk.portfolio.entity.Stats;
 import com.bhargavk.portfolio.repository.HistoryRepository;
 import com.bhargavk.portfolio.repository.StatsRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class HistoryService {
     }
 
     @Transactional
-    public void saveHistoryItem(Stats stats) {
+    public void saveHistoryItem(AddStatRequestDTO addStatRequestDTO) {
 
         int currentDayCounter = (int) statsRepository.getTotalRows();
         int requiredIntake = (2500 * currentDayCounter);
@@ -40,7 +40,7 @@ public class HistoryService {
         double remainingLoss = 10 - currentLoss;
 
         History history = new History();
-        history.setStatDate(stats.getStatDate());
+        history.setStatDate(addStatRequestDTO.statDate());
         history.setTotalFatLoss(totalFatLoss);
         history.setCurrentLoss(currentLoss);
         history.setRemainingLoss(remainingLoss);

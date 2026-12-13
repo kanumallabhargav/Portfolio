@@ -12,7 +12,9 @@ public record StatsDTO(
         Integer netGain,
         Integer totalDeficit,
         LocalDate statDate,
-        String comments
+        String comments,
+        Integer active,
+        Integer star
 
 
 ) {
@@ -25,7 +27,9 @@ public record StatsDTO(
                 stats.getNetGain(),
                 stats.getTotalDeficit(),
                 stats.getStatDate(),
-                stats.getComments()
+                stats.getComments(),
+                stats.getActive(),
+                stats.getStar()
         );
     }
 }
