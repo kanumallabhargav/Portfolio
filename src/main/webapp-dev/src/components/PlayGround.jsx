@@ -16,7 +16,6 @@ export default function PlayGround() {
   const [selected, setSelected] = useState();
   const [showToast, setShowToast] = useState(false);
 
-
   useEffect(() => {
     const blocks = document.querySelectorAll(".block");
 
@@ -1138,6 +1137,11 @@ export default function PlayGround() {
         <IconCharts theme={accent.text} />
         <IconCalc theme={accent.text} />
         <IconGym theme={accent.text} />
+      </div>
+
+      <div className="mt-24 bg-black text-white flex flex-col gap-5">
+        {temperature}
+        {feelsLike}
       </div>
     </>
   )
