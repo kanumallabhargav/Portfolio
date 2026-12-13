@@ -306,6 +306,28 @@ const accentColors = {
             textInvert: '#051F20',
         },
     },
+
+    Prussia: {
+        name: 'Prussia',
+        swatchHead: 'bg-[#ECE8E0]',
+        swatchTail: 'bg-[#213A5C]',
+        light: {
+            background: '#ECE8E0',
+            foreground: '#213A5C',
+            text: '#4474B8',
+            accent: '#C6601F',
+            header: '#ECE8E0',
+            textInvert: '#213A5C',
+        },
+        dark: {
+            background: '#213A5C',
+            foreground: '#ECE8E0',
+            text: '#213A5C',
+            accent: '#C6601F',
+            header: '#213A5C',
+            textInvert: '#051F20',
+        },
+    },
 };
 
 export default accentColors;

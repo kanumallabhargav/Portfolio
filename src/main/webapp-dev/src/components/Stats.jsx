@@ -7,7 +7,7 @@ import {
     IconActions,
     IconComment,
     IconEdit,
-    IconDelete,
+    IconStar,
     IconSuccess,
     IconFailure
 } from '../assets/static/Icons';
@@ -33,7 +33,9 @@ export default function Stats() {
         spent: "",
         protein: "",
         statDate: "",
-        comments: ""
+        active: "",
+        comments: "",
+        star: "",
     });
     const { theme } = useTheme();
     const { accentColor } = useAccentColor();
@@ -93,6 +95,7 @@ export default function Stats() {
                     spent: Number(formData.spent),
                     protein: Number(formData.protein),
                     statDate: formData.statDate,
+                    active: Number(formData.active),
                     comments: formData.comments
                 }
             );
@@ -102,7 +105,9 @@ export default function Stats() {
                 spent: "",
                 protein: "",
                 statDate: "",
+                active: "",
                 comments: "",
+                star: "",
             });
 
             setRefresh(prev => prev + 1);
@@ -206,7 +211,7 @@ export default function Stats() {
             <div className="grid grid-cols-1 gap-4">
                 <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent`}>Stats</p>
                 <form onSubmit={handleSubmit}>
-                    <div className="grid grid-cols-5 gap-2">
+                    <div className="grid grid-cols-6 gap-2">
                         <input
                             type="date"
                             name="statDate"
@@ -244,6 +249,15 @@ export default function Stats() {
                             className={`rounded bg-[${accent.foreground}] text-[${accent.text}] placeholder:text-[${accent.text}] p-3 font-semibold`}
                             required
                         />
+                        <input
+                            type="number"
+                            name="active"
+                            placeholder="Active"
+                            value={formData.active}
+                            onChange={handleChange}
+                            className={`rounded bg-[${accent.foreground}] text-[${accent.text}] placeholder:text-[${accent.text}] p-3 font-semibold`}
+                            required
+                        />
 
                         <button
                             type="submit"
@@ -265,7 +279,7 @@ export default function Stats() {
                             placeholder="Comments"
                             value={formData.comments}
                             onChange={handleChange}
-                            className={`rounded bg-[${accent.foreground}] text-[${accent.text}] placeholder:text-[${accent.text}] p-3 font-semibold col-span-4`}
+                            className={`rounded bg-[${accent.foreground}] text-[${accent.text}] placeholder:text-[${accent.text}] p-3 font-semibold col-span-5`}
                             required
                         />
                     </div>
@@ -332,8 +346,28 @@ export default function Stats() {
                                     {stat.comments === null ? 'No Comments' : stat.comments}
                                 </span>
                             </div>
+                            <div className="relative group inline-block">
+                                <button className="align-middle">
+                                    <IconStar fill='none' />
+                                </button>
+                                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2
+                                            px-3 py-2 rounded-lg
+                                          bg-gray-900 text-white text-xs whitespace-nowrap
+                                            opacity-0 invisible
+                                            group-hover:opacity-100 group-hover:visible
+                                            transition-all duration-200
+                                            pointer-events-none">
+                                    {stat.star === null ? 'Not Rated' : <div className="flex gap-2">
+                                        {Array.from({ length: 5 }, (_, index) => (
+                                            <IconStar
+                                                key={index}
+                                                fill={index < stat.star ? '#fff' : 'none'}
+                                            />
+                                        ))}
+                                    </div>}
+                                </span>
+                            </div>
                             <button><IconEdit theme={accent.text} /></button>
-                            <button><IconDelete theme={accent.text} /></button>
                         </div>
                     </div>
                     ))}
@@ -345,7 +379,7 @@ export default function Stats() {
                         <p className="border-r">Net Gain</p>
                         <p>Total Deficit</p>
                         <div className="justify-items-center"><IconActions theme={accent.text} />
-                                    </div>
+                        </div>
 
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 package com.bhargavk.portfolio.controller;
 
+import com.bhargavk.portfolio.dto.AddStatRequestDTO;
 import com.bhargavk.portfolio.dto.StatsDTO;
-import com.bhargavk.portfolio.entity.Stats;
 import com.bhargavk.portfolio.service.HistoryService;
 import com.bhargavk.portfolio.service.StatsService;
 import jakarta.validation.Valid;
@@ -28,9 +28,9 @@ public class StatsController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<String> createStat(@Valid @RequestBody Stats stats) {
-        statsService.saveStat(stats);
-        historyService.saveHistoryItem(stats);
+    public ResponseEntity<String> createStat(@Valid @RequestBody AddStatRequestDTO addStatRequestDTO) {
+        statsService.saveStat(addStatRequestDTO);
+        historyService.saveHistoryItem(addStatRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body("Created record");
     }
 

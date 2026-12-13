@@ -1029,6 +1029,41 @@ export default function PlayGround() {
             </div>
           </div>
         </div>
+
+        {/* Palate - Prussian */}
+        <div className="grid grid-cols-2 border p-2 gap-2">
+          <div className="col-span-2 text-center text-white font-semibold">
+            <p>Prussian</p>
+          </div>
+          <div className="light border">
+            <p className="text-white text-center">Light</p>
+            <div className="bg-box p-6 bg-[#ECE8E0]"> {/* light background */}
+              <div className="fg-box bg-[#213A5C] p-5 text-center"> {/* light foreground */}
+                <p className="text text-[#ECE8E0]">Text goes here</p> {/* light text */}
+                <div className="info-box bg-zinc-400/40 p-2 rounded-lg"> {/* light box */}
+                  <p className="text-box text-[#ECE8E0]">Text inside a box</p> {/*light  box text */}
+                </div>
+                <button className="button my-2 rounded-xl px-2 bg-[#ECE8E0] text-[#213A5C]">
+                  Click Me {/* light button */}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="dark border">
+            <p className="text-white text-center">Dark</p>
+            <div className="bg-box p-6 bg-[#213A5C]"> {/* dark background */}
+              <div className="fg-box bg-[#ECE8E0] p-5 text-center"> {/* dark foreground */}
+                <p className="text text-[#213A5C]">Text goes here</p> {/* dark text */}
+                <div className="info-box bg-zinc-400/40 p-2 rounded-lg"> {/* dark box */}
+                  <p className="text-box text-[#213A5C]">Text inside a box</p> {/*dark box text */}
+                </div>
+                <button className="button my-2 rounded-xl px-2 bg-[#213A5C] text-[#ECE8E0]">
+                  Click Me {/* dark button */}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="mt-12">

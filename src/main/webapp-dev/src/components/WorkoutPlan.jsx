@@ -5,6 +5,7 @@ import { themeSelector } from "../themes/themeSelector";
 import Collage1 from '../assets/static/Collage1.jpeg'
 import Collage2 from '../assets/static/Collage2.jpeg'
 import Collage3 from '../assets/static/Collage3.jpeg'
+import Collage4 from '../assets/static/Collage4.jpeg'
 import { IconLock, IconUnlock } from "../assets/static/Icons";
 import { useState } from "react";
 
@@ -182,14 +183,15 @@ export default function WorkoutPlan() {
             </p>
             <button
                 onClick={handleAuth}
-                className="button-shadow px-5 p-2 rounded-full text-white ">
+                className="button-shadow px-5 p-2 rounded-full text-white">
                 {auth ? <IconUnlock /> : <IconLock />}
             </button>
         </div>
-        <div className={`flex flex-col items-center gap-5 ${auth ? 'blur-none' : 'blur-2xl'}`}>
-            <img src={Collage3} alt="Company Logo" width="1000" className="rounded-xl" />
-            <img src={Collage2} alt="Company Logo" width="1000" className="rounded-xl" />
-            <img src={Collage1} alt="Company Logo" width="1000" className="rounded-xl" />
+        <div className={`grid grid-cols-2 items-center gap-10 ${auth ? 'blur-none' : 'blur-2xl'}`}>
+            <img src={Collage3} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage4} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage2} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage1} alt="Company Logo" width="600" className="rounded-xl" />
         </div>
     </div>
 }

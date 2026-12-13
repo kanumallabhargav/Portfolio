@@ -25,3 +25,7 @@
 - ~~Reduce profile navigator size~~
 - ~~Workout routine~~
 - Passcode auth for gallery
+- ~~Star based rating system for daily workouts~~
+- ~~Redo AppInfo tab~~
+- end date for all charts
+- New chart: Daily active load - with date range selection
