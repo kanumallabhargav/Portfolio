@@ -40,8 +40,7 @@ public class ReportsService {
                 DateUtils.getCurrentWeek() > maxCounterValue.getFirst() + 1) {
 
             if (!statsRepository.getLastUpdatedDate().equals(DateUtils.yesterday())) {
-                log.warn("Yesterday's stats are not updated.");
-                log.warn("Update yesterday's stats and restart the application.");
+                logMessages();
                 return;
             }
 
@@ -137,13 +136,33 @@ public class ReportsService {
         );
     }
 
+    @Transactional
     public void updateMonthlyReport() {
-        //Check if today is the first day of the month
-            //If prev day's stats are not updated, return; else proceed
-        //Get current month, minus months 1, use that date to fetch records from stats
-        //Calculate each value - Total Gain, Total Spent, Total Deficit, Active Load, TFL and put into setter values
-        //Transactional save
-        //Print log message
-        //Handle exception and show error messages
+        if (DateUtils.getCurrentDate().getDayOfMonth() != 1) {
+            log.info("Monthly stats will be updated at the start of a new month");
+            return;
+        }
+        if (!statsRepository.getLastUpdatedDate().equals(DateUtils.yesterday())) {
+            logMessages();
+            return;
+        }
+        LocalDate startDate = DateUtils.getFirstDayOfPreviousMonth();
+        int deficit = statsRepository.getWeeklyDeficit(startDate);
+
+        MonthlyStats monthlyStats = new MonthlyStats();
+        monthlyStats.setMonth(DateUtils.resolveMonthFormat());
+        monthlyStats.setTotalGain(statsRepository.getWeeklyGain(startDate));
+        monthlyStats.setTotalSpent(statsRepository.getWeeklySpent(startDate));
+        monthlyStats.setDeficit(deficit);
+        monthlyStats.setActive(statsRepository.getWeeklyActive(startDate));
+        monthlyStats.setLoss((double) deficit / Constants.KILO_CALS);
+
+        monthlyStatsRepository.save(monthlyStats);
+        log.info("Monthly stats saved for Month: {}", DateUtils.resolveMonthFormat());
+    }
+
+    private void logMessages() {
+        log.warn("Yesterday's stats are not updated.");
+        log.warn("Update yesterday's stats and restart the application.");
     }
 }
