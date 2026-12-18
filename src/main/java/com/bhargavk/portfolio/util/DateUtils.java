@@ -6,6 +6,7 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.IsoFields;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class DateUtils {
@@ -24,6 +25,12 @@ public class DateUtils {
 
     public static int getCurrentWeek() {
         return getCurrentDate().get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+    }
+
+    public static LocalDate getFirstDayOfPreviousMonth() {
+        return LocalDate.now()
+                .minusMonths(1)
+                .withDayOfMonth(1);
     }
 
     public static Map<String, String> getWeekInfo(int weekOfYear) {
@@ -53,5 +60,11 @@ public class DateUtils {
     public static LocalDate getFirstDayOfCurrentMonth() {
         return LocalDate.now()
                 .withDayOfMonth(1);
+    }
+
+    public static String resolveMonthFormat() {
+        return LocalDate.now()
+                .minusMonths(1)
+                .format(DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH));
     }
 }
