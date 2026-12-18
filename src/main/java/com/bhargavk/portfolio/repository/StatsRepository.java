@@ -37,6 +37,9 @@ public interface StatsRepository extends JpaRepository<Stats, Long> {
     @Query("SELECT sum(s.spent) from Stats s WHERE s.statDate >= :weekDate")
     Integer getWeeklySpent(@Param("weekDate") LocalDate weekDate);
 
+    @Query("SELECT sum(s.active) FROM Stats s WHERE s.statDate >= :weekDate")
+    Integer getWeeklyActive(@Param("weekDate") LocalDate weekDate);
+
     @Query("SELECT sum(s.netGain) from Stats s WHERE s.statDate >= :weekDate")
     Integer getWeeklyNetGains(@Param("weekDate") LocalDate weekDate);
 

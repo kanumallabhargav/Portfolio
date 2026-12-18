@@ -66,26 +66,29 @@ export default function MonthlyReports() {
                     </p>
                 </div>
             </div>
-            <div className={`grid grid-cols-5 font-semibold bg-[${accent.foreground}] py-2 gap-2`}>
+            <div className={`grid grid-cols-6 font-semibold bg-[${accent.foreground}] py-2 gap-2`}>
                 <p className="border-r">Month</p>
                 <p className="border-r">Total Gain</p>
                 <p className="border-r">Total Spent</p>
                 <p className="border-r">Total Deficit</p>
+                <p className="border-r">Active Load</p>
                 <p>TFL</p>
             </div>
-            {monthlyStats.map((ms) => (<div key={ms.id} className={`grid grid-cols-5 even:bg-[${accent.foreground}] even:py-1 animate-row mt-2`}>
+            {monthlyStats.map((ms) => (<div key={ms.id} className={`grid grid-cols-6 even:bg-[${accent.foreground}] even:py-1 animate-row mt-2`}>
                 <p>{ms.month}</p>
                 <p>{ms.totalGain}</p>
                 <p>{ms.totalSpent}</p>
                 <p>{ms.deficit}</p>
+                <p>{ms.active}</p>
                 <p>{ms.loss}</p>
             </div>
             ))}
-            <div className={`grid grid-cols-5 font-semibold bg-[${accent.foreground}] py-2 gap-2 shadow-lg mt-3`}>
+            <div className={`grid grid-cols-6 font-semibold bg-[${accent.foreground}] py-2 gap-2 shadow-lg mt-3`}>
                 <p className="border-r">Month</p>
                 <p className="border-r">Total Gain</p>
                 <p className="border-r">Total Spent</p>
                 <p className="border-r">Total Deficit</p>
+                <p className="border-r">Active Load</p>
                 <p>TFL</p>
             </div>
             <p className={`border-l-2 mt-24 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit border-l-red-400/40 shadow-md text-[${accent.text}]`}>Monthly Loss Distribution</p>
@@ -107,6 +110,28 @@ export default function MonthlyReports() {
                     <Tooltip />
                     <Legend />
                     <Line type="monotone" dataKey="loss" strokeDasharray="2 2" stroke={accent.text} />
+                    <RechartsDevtools />
+                </LineChart>
+            </div>
+            <p className={`border-l-2 mt-24 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit border-l-red-400/40 shadow-md text-[${accent.text}]`}>Monthly Active Load</p>
+            <div className="rounded-xl pt-4 pr-4 shadow-md">
+                <LineChart
+                    style={{ width: '100%', maxHeight: '30vh', aspectRatio: 1.618 }}
+                    responsive
+                    data={monthlyStats}
+                    margin={{
+                        top: 15,
+                        right: 0,
+                        left: 0,
+                        bottom: 5,
+                    }}
+                >
+                    <CartesianGrid />
+                    <XAxis dataKey="month" />
+                    <YAxis width="auto" />
+                    <Tooltip />
+                    <Legend />
+                    <Line type="monotone" dataKey="active" strokeDasharray="2 2" stroke={accent.text} />
                     <RechartsDevtools />
                 </LineChart>
             </div>
