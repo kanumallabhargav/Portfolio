@@ -6,6 +6,7 @@ import Collage1 from '../assets/static/Collage1.jpeg'
 import Collage2 from '../assets/static/Collage2.jpeg'
 import Collage3 from '../assets/static/Collage3.jpeg'
 import Collage4 from '../assets/static/Collage4.jpeg'
+import Collage5 from '../assets/static/Collage5.jpeg'
 import { IconLock, IconUnlock } from "../assets/static/Icons";
 import { useState } from "react";
 
@@ -190,6 +191,7 @@ export default function WorkoutPlan() {
         <div className={`grid grid-cols-2 items-center gap-10 ${auth ? 'blur-none' : 'blur-2xl'}`}>
             <img src={Collage3} alt="Company Logo" width="600" className="rounded-xl" />
             <img src={Collage4} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage5} alt="Company Logo" width="600" className="rounded-xl" />
             <img src={Collage2} alt="Company Logo" width="600" className="rounded-xl" />
             <img src={Collage1} alt="Company Logo" width="600" className="rounded-xl" />
         </div>

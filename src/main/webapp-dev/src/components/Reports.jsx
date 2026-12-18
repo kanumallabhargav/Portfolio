@@ -120,14 +120,15 @@ export default function Reports() {
                         </p>
                     </div>
                 </div>
-                <div className={`grid grid-cols-5 font-semibold bg-[${accent.foreground}] py-2 gap-2`}>
+                <div className={`grid grid-cols-6 font-semibold bg-[${accent.foreground}] py-2 gap-2`}>
                     <p className="border-r">Week</p>
                     <p className="border-r">Total Gain</p>
                     <p className="border-r">Total Spent</p>
                     <p className="border-r">Total Deficit</p>
+                    <p className="border-r">Active</p>
                     <p>TFL</p>
                 </div>
-                {weeklyStats.map((ws) => (<div key={ws.id} className={`grid grid-cols-5 even:bg-[${accent.foreground}] even:py-1 animate-row mt-2`}>
+                {weeklyStats.map((ws) => (<div key={ws.id} className={`grid grid-cols-6 even:bg-[${accent.foreground}] even:py-1 animate-row mt-2`}>
                     <div className=''>
                         <p><span className='font-bold text-green-600/80'>{ws.week}</span> {new Date(ws.startDate).toLocaleDateString("en-GB", {
                             day: "numeric",
@@ -143,14 +144,16 @@ export default function Reports() {
                     <p>{ws.totalGain}</p>
                     <p>{ws.totalSpent}</p>
                     <p>{ws.totalDeficit}</p>
+                    <p>{ws.active}</p>
                     <p>{ws.weeklyLoss.toFixed(2)}</p>
                 </div>
                 ))}
-                <div className={`grid grid-cols-5 font-semibold bg-[${accent.foreground}] py-2 gap-2 shadow-lg mt-3`}>
+                <div className={`grid grid-cols-6 font-semibold bg-[${accent.foreground}] py-2 gap-2 shadow-lg mt-3`}>
                     <p className="border-r">Week</p>
                     <p className="border-r">Total Gain</p>
                     <p className="border-r">Total Spent</p>
                     <p className="border-r">Total Deficit</p>
+                    <p className="border-r">Active</p>
                     <p>TFL</p>
                 </div>
             </div>
@@ -240,7 +243,7 @@ export default function Reports() {
                                 y={GAIN_THRESHOLD}
                                 stroke="red"
                                 strokeWidth={2}
-                                label={{ value: 'Threshold', fill: 'red', position: 'left' }}
+                                label={{ value: '', fill: 'red', position: 'left' }}
                             />
                             <Line type="monotone" dataKey="totalGain" strokeDasharray="2 2" stroke={accent.text} />
                             <RechartsDevtools />
@@ -267,6 +270,30 @@ export default function Reports() {
                             <Line type="monotone" dataKey="totalSpent" strokeDasharray="2 2" stroke={accent.text} />
                             <RechartsDevtools />
                         </LineChart>
+                    </div>
+                    <div className="col-span-2">
+                        <p className={`border-l-2 mt-8 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit border-l-red-400/40 shadow-md text-[${accent.text}]`}>Weekly Active Load</p>
+                <div className="rounded-xl pt-4 pr-4 shadow-md">
+                    <LineChart
+                        style={{ width: '100%', maxHeight: '30vh', aspectRatio: 1.618 }}
+                        responsive
+                        data={weeklyStats}
+                        margin={{
+                            top: 15,
+                            right: 0,
+                            left: 0,
+                            bottom: 5,
+                        }}
+                    >
+                        <CartesianGrid />
+                        <XAxis dataKey="week" />
+                        <YAxis width="auto" />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="active" strokeDasharray="2 2" stroke={accent.text} />
+                        <RechartsDevtools />
+                    </LineChart>
+                </div>
                     </div>
                     <div className="rounded-xl pt-4 pr-4 shadow-md">
                         <div className="flex justify-between items-center">

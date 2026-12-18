@@ -1139,10 +1139,7 @@ export default function PlayGround() {
         <IconGym theme={accent.text} />
       </div>
 
-      <div className="mt-24 bg-black text-white flex flex-col gap-5">
-        {temperature}
-        {feelsLike}
-      </div>
+     
     </>
   )
 }

@@ -2,6 +2,7 @@ import DeficitTrendChart from './DeficitTrendChart'
 import GainSpendChart from './GainSpendChart'
 import NetGainChart from './NetGainChart'
 import LastThirtyDaysSpends from './LastThirtyDaysSpends'
+import ActiveLoadChart from './ActiveLoadChart'
 import { useTheme } from '../context/ThemeContext'
 import { useAccentColor } from '../context/AccentColorContext'
 import accentColors from '../themes/accentColors'
@@ -38,6 +39,12 @@ export default function Charts() {
                     <p className={`border-l-2 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit mb-2 border-l-red-400/40 shadow-md mt-12 text-[${accent.text}]`}>Net Gain per Day</p>
                     <div className={`mb-4 rounded-xl px-3 shadow-md bg-[${accent.foreground}]/30`}>
                         <NetGainChart theme={accent.text}/>
+                    </div>
+                </div>
+                <div className="grid grid-cols-1 col-span-2">
+                    <p className={`border-l-2 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit mb-2 border-l-red-400/40 shadow-md mt-12 text-[${accent.text}]`}>Active Load</p>
+                    <div className={`mb-4 rounded-xl px-3 shadow-md bg-[${accent.foreground}]/30`}>
+                        <ActiveLoadChart theme={accent.text}/>
                     </div>
                 </div>
             </div>
