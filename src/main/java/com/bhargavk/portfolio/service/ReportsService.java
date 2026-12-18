@@ -57,6 +57,7 @@ public class ReportsService {
             weeklyStats.setTotalGain(statsRepository.getWeeklyGain(weeklyStats.getStartDate()));
             weeklyStats.setTotalSpent(statsRepository.getWeeklySpent(weeklyStats.getStartDate()));
             weeklyStats.setTotalDeficit(Constants.WEEKLY_LIMIT - (statsRepository.getWeeklyNetGains(weeklyStats.getStartDate())));
+            weeklyStats.setActive(statsRepository.getWeeklyActive(weeklyStats.getStartDate()));
             weeklyStats.setWeeklyLoss((double) statsRepository.getWeeklyDeficit(weeklyStats.getStartDate()) / Constants.KILO_CALS);
 
             weeklyStatsRepository.save(weeklyStats);
@@ -134,5 +135,15 @@ public class ReportsService {
                 statsRepository.getWeeklySpent(DateUtils.getFirstDayOfCurrentMonth()),
                 (Constants.DAILY_LIMIT_VALUE * DateUtils.getTotalDays(DateUtils.getCurrentDate())) - currentGain
         );
+    }
+
+    public void updateMonthlyReport() {
+        //Check if today is the first day of the month
+            //If prev day's stats are not updated, return; else proceed
+        //Get current month, minus months 1, use that date to fetch records from stats
+        //Calculate each value - Total Gain, Total Spent, Total Deficit, Active Load, TFL and put into setter values
+        //Transactional save
+        //Print log message
+        //Handle exception and show error messages
     }
 }

@@ -29,6 +29,9 @@ public class MonthlyStats {
     @Column(name = "deficit", nullable = false)
     private Integer deficit;
 
+    @Column(name = "active")
+    private Integer active;
+
     @Column(name = "monthly_loss", nullable = false)
     private double loss;
 }

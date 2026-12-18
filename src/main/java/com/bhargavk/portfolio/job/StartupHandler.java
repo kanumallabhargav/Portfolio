@@ -17,5 +17,7 @@ public class StartupHandler {
     public void weeklyReportEvent() {
         log.info("Checking for weekly report condition...");
         reportsService.updateWeeklyReport();
+        log.info("Checking for monthly report condition...");
+        reportsService.updateMonthlyReport();
     }
 }

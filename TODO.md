@@ -31,5 +31,6 @@
 - ~~Data backfill for active, star columns~~
 - ~~New chart: Daily active load - with date range selection~~
 - ~~Total active load for weekly metrics~~
-- Total active load for monthly metrics
-- Update weekly stats to set active load automatically
+- ~~Total active load for monthly metrics~~
+- ~~Update weekly stats to set active load automatically~~
+- Update monthly metrics at the start of the month
