@@ -36,6 +36,9 @@ public class WeeklyStats {
     @Column(name = "deficit", nullable = false)
     private Integer totalDeficit;
 
+    @Column(name = "active")
+    private Integer active;
+
     @Column(name = "weekly_loss", nullable = false)
     private double weeklyLoss;
 }

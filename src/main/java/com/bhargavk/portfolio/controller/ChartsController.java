@@ -50,4 +50,9 @@ public class ChartsController {
     public List<LastThirtyDaysSpendsDTO> getPreviousThirtyDatsSpent() {
         return chartsService.getAllOneMonthSpends();
     }
+
+    @GetMapping("/active-load/{startDate}")
+    public List<ActiveLoadDTO> getActiveLoadData(@PathVariable String startDate) {
+        return chartsService.getActiveLoad(LocalDate.parse(startDate));
+    }
 }

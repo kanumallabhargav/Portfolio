@@ -134,7 +134,7 @@ function StackTable({ table }) {
                 top: table.y
             }}
         >
-            <div className={`${theme === 'light' ? 'bg-slate-300' : 'bg-slate-700'} rounded p-3 font-bold`}>
+            <div className={`${theme === 'light' ? 'bg-slate-200' : 'bg-slate-700'} rounded p-3 font-bold`}>
                 {table.name}
             </div>
 

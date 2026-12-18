@@ -28,4 +28,8 @@
 - ~~Star based rating system for daily workouts~~
 - ~~Redo AppInfo tab~~
 - end date for all charts
-- New chart: Daily active load - with date range selection
+- ~~Data backfill for active, star columns~~
+- ~~New chart: Daily active load - with date range selection~~
+- ~~Total active load for weekly metrics~~
+- Total active load for monthly metrics
+- Update weekly stats to set active load automatically

@@ -1,9 +1,6 @@
 package com.bhargavk.portfolio.service;
 
-import com.bhargavk.portfolio.dto.DeficitTrendDTO;
-import com.bhargavk.portfolio.dto.GainSpendTrendDTO;
-import com.bhargavk.portfolio.dto.LastThirtyDaysSpendsDTO;
-import com.bhargavk.portfolio.dto.NetGainChartDTO;
+import com.bhargavk.portfolio.dto.*;
 import com.bhargavk.portfolio.repository.StatsRepository;
 import com.bhargavk.portfolio.util.DateUtils;
 import lombok.RequiredArgsConstructor;
@@ -69,5 +66,9 @@ public class ChartsService {
 
     public List<LastThirtyDaysSpendsDTO> getAllOneMonthSpends() {
         return statsRepository.getAllSpent(DateUtils.thirtyDaysAgo());
+    }
+
+    public List<ActiveLoadDTO> getActiveLoad(LocalDate startDate) {
+        return statsRepository.getActiveLoad(startDate);
     }
 }

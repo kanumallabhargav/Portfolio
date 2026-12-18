@@ -72,4 +72,7 @@ public interface StatsRepository extends JpaRepository<Stats, Long> {
             ORDER BY s.statDate
             """)
     List<CurrentWeekSpendsProjection> getCurrentWeekSpends(@Param("weekDate") LocalDate weekDate);
+
+    @Query("SELECT s.statDate, s.active FROM Stats s WHERE s.statDate >= :date")
+    List<ActiveLoadDTO> getActiveLoad(@Param("date") LocalDate date);
 }
