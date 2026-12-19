@@ -9,17 +9,79 @@ import Collage4 from '../assets/static/Collage4.jpeg'
 import Collage5 from '../assets/static/Collage5.jpeg'
 import { IconLock, IconUnlock } from "../assets/static/Icons";
 import { useState } from "react";
+import axios from "axios";
 
 export default function WorkoutPlan() {
     const { theme } = useTheme();
     const { accentColor } = useAccentColor();
     const accent = accentColors[accentColor][theme];
-    const [auth, setAuth] = useState(false);
     const styles = themeSelector(theme);
 
+    const [auth, setAuth] = useState(false);
+    const [showAuthModal, setShowAuthModal] = useState(false);
+    const [passcode, setPasscode] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [authError, setAuthError] = useState(false);
+
     const handleAuth = () => {
-        setAuth((prev => !prev))
-    }
+        if (auth) {
+            setAuth(false);
+            setPasscode("");
+            setAuthError(false);
+        } else {
+            setShowAuthModal(true);
+        }
+    };
+
+    const handlePasscodeChange = async (e) => {
+        const value = e.target.value.replace(/\D/g, "").slice(0, 4);
+
+        console.log("Entered value:", value);
+        setPasscode(value);
+        setAuthError(false);
+
+        if (value.length === 4) {
+
+            console.log("Four digits entered. Triggering API...");
+
+            setLoading(true);
+
+            try {
+                const response = await axios.post(
+                    "http://localhost:8080/api/user/auth",
+                    { passcode: value }
+                );
+
+                console.log("API response:", response);
+                console.log("Response data:", response.data);
+
+                if (response.data === true) {
+                    setAuth(true);
+                    setShowAuthModal(false);
+                } else {
+                    console.log("Backend returned false");
+                    setAuthError(true);
+                    setPasscode("");
+                }
+
+            } catch (error) {
+                console.error("Authentication API error:", error);
+                console.error("Response:", error.response);
+
+                setAuthError(true);
+                setPasscode("");
+
+            } finally {
+                setLoading(false);
+            }
+        }
+    };
+
+    const handleCancel = () => {
+        setShowAuthModal(false);
+        setPasscode("");
+        setAuthError(false);
+    };
 
     return <div className="text-center select-none">
         <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent mb-5`}>PPL Split</p>
@@ -184,7 +246,8 @@ export default function WorkoutPlan() {
             </p>
             <button
                 onClick={handleAuth}
-                className="button-shadow px-5 p-2 rounded-full text-white">
+                className="button-shadow px-5 p-2 rounded-full text-white"
+            >
                 {auth ? <IconUnlock /> : <IconLock />}
             </button>
         </div>
@@ -195,5 +258,44 @@ export default function WorkoutPlan() {
             <img src={Collage2} alt="Company Logo" width="600" className="rounded-xl" />
             <img src={Collage1} alt="Company Logo" width="600" className="rounded-xl" />
         </div>
+        {showAuthModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20">
+                <div className={`w-80 rounded-xl bg-[${accent.foreground}] p-6 shadow-xl`}>
+                    <h3 className="text-lg font-semibold mb-4">
+                        Authentication Required
+                    </h3>
+                    <input
+                        type="password"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        maxLength={4}
+                        value={passcode}
+                        onChange={handlePasscodeChange}
+                        placeholder="CODE"
+                        disabled={loading}
+                        autoFocus
+                        className={`w-full rounded-lg p-3 text-center tracking-[1em] bg-[${accent.background}]/80 ring-2 ring-[${accent.header}]`}
+                    />
+
+                    {loading && (
+                        <p className="text-sm mt-2">Verifying...</p>
+                    )}
+
+                    {authError && (
+                        <p className={`text-sm font-semibold text-[${styles.danger}] mt-2`}>
+                            Invalid passcode. Try again.
+                        </p>
+                    )}
+
+                    <button
+                        onClick={handleCancel}
+                        className={`mt-5 w-[10.5rem] rounded-lg bg-auth-cancel-button p-2 ring-2 ring-[${accent.header}]`}
+                    >
+                        <span className="text-white font-semibold px-1">Cancel</span>
+                    </button>
+
+                </div>
+            </div>
+        )}
     </div>
 }

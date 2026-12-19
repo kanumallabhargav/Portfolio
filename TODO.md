@@ -24,7 +24,7 @@
   - ~~Monthly charts~~
 - ~~Reduce profile navigator size~~
 - ~~Workout routine~~
-- Passcode auth for gallery
+- ~~Passcode auth for gallery~~
 - ~~Star based rating system for daily workouts~~
 - ~~Redo AppInfo tab~~
 - end date for all charts

@@ -393,3 +393,26 @@ select {
             transparent 1px 26px),
         radial-gradient(#525252 0 25%, #292929 0 50%) 0 0 / 5px 5px #525252;
 }
+
+.bg-auth-cancel-button {
+    background: repeating-linear-gradient(
+    45deg,
+    #424242,
+    #424242 10px,
+    #837a51 10px,
+    #837a51 20px
+  );
+}
+
+.bg-auth-cancel-button:hover {
+  animation: move-stripes-right 100s linear infinite;
+}
+
+@keyframes move-stripes-right {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 1000rem 0;
+  }
+}
