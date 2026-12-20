@@ -9,7 +9,8 @@ import {
     IconEdit,
     IconStar,
     IconSuccess,
-    IconFailure
+    IconFailure,
+    IconCalendar
 } from '../assets/static/Icons';
 import { useTheme } from "../context/ThemeContext";
 import { useAccentColor } from "../context/AccentColorContext";
@@ -212,14 +213,27 @@ export default function Stats() {
                 <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent`}>Stats</p>
                 <form onSubmit={handleSubmit}>
                     <div className="grid grid-cols-6 gap-2">
-                        <input
-                            type="date"
-                            name="statDate"
-                            value={formData.statDate}
-                            onChange={handleChange}
-                            className={`rounded bg-[${accent.foreground}] text-[${accent.text}] p-3 font-semibold`}
-                            required
-                        />
+                        <div className="relative inline-flex items-center w-full">
+                            <input
+                                type="date"
+                                name="statDate"
+                                value={formData.statDate}
+                                onChange={handleChange}
+                                className={`w-full rounded bg-[${accent.foreground}] text-[${accent.text}] p-3 pr-12 font-semibold`}
+                                required
+                            />
+                            <span
+                                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 cursor-pointer"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    e.currentTarget.parentElement
+                                        .querySelector('input')
+                                        .showPicker();
+                                }}
+                            >
+                                <IconCalendar />
+                            </span>
+                        </div>
                         <input
                             type="number"
                             name="gain"

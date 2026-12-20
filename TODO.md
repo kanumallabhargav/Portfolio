@@ -34,3 +34,5 @@
 - ~~Total active load for monthly metrics~~
 - ~~Update weekly stats to set active load automatically~~
 - ~~Update monthly metrics at the start of the month~~
+- ~~Animated background color correction~~
+- ~~Calendar icons~~

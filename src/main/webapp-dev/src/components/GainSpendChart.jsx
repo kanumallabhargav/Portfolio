@@ -7,6 +7,7 @@ import accentColors from '../themes/accentColors';
 import { useTheme } from '../context/ThemeContext';
 import { useAccentColor } from '../context/AccentColorContext';
 import { getDateMinusDays } from '../util/dateUtils';
+import { IconCalendar } from '../assets/static/Icons';
 
 const GainSpendChart = () => {
     const [gsData, setGsData] = useState([]);
@@ -34,14 +35,27 @@ const GainSpendChart = () => {
         <>
             <div className={`flex flex-col ml-3 px-2 mb-5 inset-shadow rounded-b-[2rem] py-2 w-fit bg-[${accent.background}]/20`}>
                 <p className={`text-[${accent.text}] mb-2 font-semibold`}>Start Date</p>
-                <input
-                    type="date"
-                    name="statDate"
-                    value={gainSpendStartDate}
-                    onChange={handleSelectedDate}
-                    className={`rounded-[2rem] bg-[${accent.foreground}] text-[${accent.text}] p-3 font-semibold `}
-                    required
-                />
+                <div className="relative inline-flex items-center w-full">
+                    <input
+                        type="date"
+                        name="statDate"
+                        value={gainSpendStartDate}
+                        onChange={handleSelectedDate}
+                        className={`rounded-[2rem] bg-[${accent.foreground}] text-[${accent.text}] p-3 font-semibold `}
+                        required
+                    />
+                    <span
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 cursor-pointer"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.currentTarget.parentElement
+                                .querySelector('input')
+                                .showPicker();
+                        }}
+                    >
+                        <IconCalendar />
+                    </span>
+                </div>
             </div>
             <BarChart
                 width=''
