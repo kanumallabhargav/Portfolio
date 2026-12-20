@@ -5,15 +5,17 @@ html[data-theme="light"] {
     --blue: #93c4fdad;
     --green: #86efada4;
     --yellow: #fde68aab;
+    --background: #fff;
 }
 
 /* DARK THEME */
 html[data-theme="dark"] {
-    --purple: #7e22ceab;
-    --red: #be123da9;
-    --blue: #1d4fd8af;
-    --green: rgba(4, 120, 4, 0.664);
-    --yellow: #b45309af;
+    --purple: rgba(91, 25, 150, 0.671);
+    --red: rgba(131, 12, 42, 0.663);
+    --blue: rgba(19, 53, 146, 0.686);
+    --green: rgba(3, 85, 3, 0.664);
+    --yellow: rgba(126, 58, 7, 0.686);
+    --background: rgba(19, 19, 19, 1);
 }
 
 .bg-animation-container {
@@ -21,6 +23,7 @@ html[data-theme="dark"] {
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    background-color: var(--background);
 }
 
 /* Animation background layer */
@@ -34,7 +37,7 @@ html[data-theme="dark"] {
 .an-el {
     position: absolute;
     border-radius: 3rem;
-    animation: gradient 4s infinite;
+    animation: gradient 15s infinite;
 }
 
 @keyframes gradient {
@@ -395,24 +398,38 @@ select {
 }
 
 .bg-auth-cancel-button {
-    background: repeating-linear-gradient(
-    45deg,
-    #424242,
-    #424242 10px,
-    #837a51 10px,
-    #837a51 20px
-  );
+    background: repeating-linear-gradient(45deg,
+            #424242,
+            #424242 10px,
+            #837a51 10px,
+            #837a51 20px);
 }
 
 .bg-auth-cancel-button:hover {
-  animation: move-stripes-right 100s linear infinite;
+    animation: move-stripes-right 100s linear infinite;
 }
 
 @keyframes move-stripes-right {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 1000rem 0;
-  }
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 1000rem 0;
+    }
+}
+
+/* Hide default browser calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Optional: customize date input appearance */
+input[type="date"] {
+    color-scheme: dark;
 }
