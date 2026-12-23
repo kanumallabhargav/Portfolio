@@ -78,16 +78,16 @@ export default function Reports() {
     const GAIN_THRESHOLD = 12000;
 
     const averageSpent = currentWeekSpends.length > 0
-                         ? currentWeekSpends.reduce(
-                            (total, item) => total + item.spent, 0
-                         ) / currentWeekSpends.length
-                         : 0;
+        ? currentWeekSpends.reduce(
+            (total, item) => total + item.spent, 0
+        ) / currentWeekSpends.length
+        : 0;
 
     const averageGain = currentWeekGains.length > 0
-                         ? currentWeekGains.reduce(
-                            (total, item) => total + item.gain, 0
-                         ) / currentWeekGains.length
-                         : 0;                         
+        ? currentWeekGains.reduce(
+            (total, item) => total + item.gain, 0
+        ) / currentWeekGains.length
+        : 0;
 
     return (
         <>
@@ -128,7 +128,12 @@ export default function Reports() {
                     <p className="border-r">Active</p>
                     <p>TFL</p>
                 </div>
-                {weeklyStats.map((ws) => (<div key={ws.id} className={`grid grid-cols-6 even:bg-[${accent.foreground}] even:py-1 animate-row mt-2`}>
+                {weeklyStats.map((ws) => (<div key={ws.id} className={
+                    `grid grid-cols-6 
+                    even:bg-[${accent.foreground}] even:py-1 
+                    animate-row mt-2 
+                    hover:ring-2 hover:ring-[${accent.accent}] row-view-scale-up hover:rounded-full`
+                }>
                     <div className=''>
                         <p><span className='font-bold text-green-600/80'>{ws.week}</span> {new Date(ws.startDate).toLocaleDateString("en-GB", {
                             day: "numeric",
@@ -273,27 +278,27 @@ export default function Reports() {
                     </div>
                     <div className="col-span-2">
                         <p className={`border-l-2 mt-8 px-4 ml-4 font-semibold bg-[${accent.foreground}] w-fit py-2 rounded-full h-fit border-l-red-400/40 shadow-md text-[${accent.text}]`}>Weekly Active Load</p>
-                <div className="rounded-xl pt-4 pr-4 shadow-md">
-                    <LineChart
-                        style={{ width: '100%', maxHeight: '30vh', aspectRatio: 1.618 }}
-                        responsive
-                        data={weeklyStats}
-                        margin={{
-                            top: 15,
-                            right: 0,
-                            left: 0,
-                            bottom: 5,
-                        }}
-                    >
-                        <CartesianGrid />
-                        <XAxis dataKey="week" />
-                        <YAxis width="auto" />
-                        <Tooltip />
-                        <Legend />
-                        <Line type="monotone" dataKey="active" strokeDasharray="2 2" stroke={accent.text} />
-                        <RechartsDevtools />
-                    </LineChart>
-                </div>
+                        <div className="rounded-xl pt-4 pr-4 shadow-md">
+                            <LineChart
+                                style={{ width: '100%', maxHeight: '30vh', aspectRatio: 1.618 }}
+                                responsive
+                                data={weeklyStats}
+                                margin={{
+                                    top: 15,
+                                    right: 0,
+                                    left: 0,
+                                    bottom: 5,
+                                }}
+                            >
+                                <CartesianGrid />
+                                <XAxis dataKey="week" />
+                                <YAxis width="auto" />
+                                <Tooltip />
+                                <Legend />
+                                <Line type="monotone" dataKey="active" strokeDasharray="2 2" stroke={accent.text} />
+                                <RechartsDevtools />
+                            </LineChart>
+                        </div>
                     </div>
                     <div className="rounded-xl pt-4 pr-4 shadow-md">
                         <div className="flex justify-between items-center">
@@ -338,8 +343,8 @@ export default function Reports() {
                             }}
                         >
                             <CartesianGrid stroke={accent.accent} />
-                            <XAxis dataKey="day" scale="band"/>
-                            <YAxis label={{ value: 'Spent', angle: -90, position: 'insideLeft'}} width="auto" />
+                            <XAxis dataKey="day" scale="band" />
+                            <YAxis label={{ value: 'Spent', angle: -90, position: 'insideLeft' }} width="auto" />
                             <Tooltip />
                             <Legend />
                             <Bar dataKey="spent" barSize={30} fill={accent.accent} />

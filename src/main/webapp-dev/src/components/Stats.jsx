@@ -324,7 +324,12 @@ export default function Stats() {
                         ))}
                     </div>
                     {sortedStats.map((stat) => (<div key={stat.id}
-                        className={`grid grid-cols-7 text-sm even:bg-[${accent.foreground}] even:py-1 odd:bg-[${accent.background}]/50 animate-row text-[${accent.text}]`}>
+                        className={`grid grid-cols-7 
+                        text-sm 
+                        hover:ring-2 hover:ring-[${accent.accent}] row-view-scale-up hover:rounded-full
+                        even:bg-[${accent.foreground}] even:py-1 odd:bg-[${accent.background}]/50 
+                        animate-row 
+                        text-[${accent.text}]`}>
                         <div className="grid grid-cols-2 text-center">
                             <div className="text-right pr-3">
                                 {new Date(stat.statDate).toLocaleDateString("en-US", {

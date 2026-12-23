@@ -1,5 +1,6 @@
 package com.bhargavk.portfolio.service;
 
+import com.bhargavk.portfolio.dto.ActiveLoadHistoryDTO;
 import com.bhargavk.portfolio.dto.AddStatRequestDTO;
 import com.bhargavk.portfolio.dto.StatsDTO;
 import com.bhargavk.portfolio.entity.Stats;
@@ -73,5 +74,9 @@ public class StatsService {
                         * 500);
 
         return String.format("%.2f", (float) (d * 10) / 77000);
+    }
+
+    public List<ActiveLoadHistoryDTO> getActiveLoadHistory() {
+        return statsRepository.getActiveLoadHistory();
     }
 }

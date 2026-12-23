@@ -36,3 +36,5 @@
 - ~~Update monthly metrics at the start of the month~~
 - ~~Animated background color correction~~
 - ~~Calendar icons~~
+- ~~Sortable daily active load table in workouts~~
+- Investigate performance issues

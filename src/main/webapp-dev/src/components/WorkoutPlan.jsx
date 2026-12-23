@@ -7,9 +7,22 @@ import Collage2 from '../assets/static/Collage2.jpeg'
 import Collage3 from '../assets/static/Collage3.jpeg'
 import Collage4 from '../assets/static/Collage4.jpeg'
 import Collage5 from '../assets/static/Collage5.jpeg'
-import { IconLock, IconUnlock } from "../assets/static/Icons";
-import { useState } from "react";
+import Collage6 from '../assets/static/Collage6.jpeg'
+import {
+    useState,
+    useMemo,
+    useEffect
+} from "react";
 import axios from "axios";
+import {
+    IconDoubleArrows,
+    IconBarsUpArrow,
+    IconBarsDownArrow,
+    IconActions,
+    IconStar,
+    IconLock,
+    IconUnlock
+} from "../assets/static/Icons";
 
 export default function WorkoutPlan() {
     const { theme } = useTheme();
@@ -22,6 +35,23 @@ export default function WorkoutPlan() {
     const [passcode, setPasscode] = useState("");
     const [loading, setLoading] = useState(false);
     const [authError, setAuthError] = useState(false);
+    const [stats, setStats] = useState([]);
+    const [showAuthWindow, setShowAuthWindow] = useState(false);
+    const [sortConfig, setSortConfig] = useState({
+        key: "date",
+        direction: "asc",
+    });
+
+    useEffect(() => {
+        axios
+            .get("http://localhost:8080/api/stats/active-load-history")
+            .then((response) => {
+                setStats(response.data);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+    }, []);
 
     const handleAuth = () => {
         if (auth) {
@@ -30,6 +60,7 @@ export default function WorkoutPlan() {
             setAuthError(false);
         } else {
             setShowAuthModal(true);
+            setShowAuthWindow(true);
         }
     };
 
@@ -83,8 +114,128 @@ export default function WorkoutPlan() {
         setAuthError(false);
     };
 
+    const getSortArrow = (key) => {
+        if (sortConfig.key !== key) return <IconDoubleArrows />;
+        return sortConfig.direction === "asc" ? <IconBarsUpArrow /> : <IconBarsDownArrow />;
+    };
+
+    const resolveCase = (key) => {
+        switch (key) {
+            case 'date':
+                return 'Date';
+            case 'active':
+                return 'Active';
+            case 'star':
+                return 'Rating';
+        }
+    }
+
+    const handleSort = (key) => {
+        setSortConfig((prev) => ({
+            key,
+            direction:
+                prev.key === key && prev.direction === "asc"
+                    ? "desc"
+                    : "asc",
+        }));
+    };
+
+    const sortedStats = useMemo(() => {
+        return [...stats].sort((row1, row2) => {
+            const value1 = row1[sortConfig.key];
+            const value2 = row2[sortConfig.key];
+
+            let comparison;
+
+            if (sortConfig.key === "date") {
+                comparison = value1.localeCompare(value2);
+            } else if (
+                typeof value1 === "number" &&
+                typeof value2 === "number"
+            ) {
+                comparison = value1 - value2;
+            } else {
+                comparison = String(value1).localeCompare(String(value2));
+            }
+
+            return sortConfig.direction === "asc"
+                ? comparison
+                : -comparison;
+        });
+    }, [stats, sortConfig]);
+
     return <div className="text-center select-none">
-        <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent mb-5`}>PPL Split</p>
+        <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent mb-5`}>Daily Active Load</p>
+        <div className="grid grid-cols-1 gap-2 text-center shadow-xl">
+            <div className={`grid grid-cols-3 bg-[${accent.header}] py-2`}>
+                {["date", "active", "star"].map((key) => (
+                    <th key={key}
+                        className={`border-x grid xl:grid-cols-4 lg:grid-cols-3 text-[${accent.text}] text-sm`}>
+                        {key === "comments" ?
+                            <div className="justify-items-center col-span-4"><IconActions theme={accent.text} />
+                            </div> :
+                            (<>
+                                <span className="col-span-1 pl-4">
+                                    {getSortArrow(key)}
+                                </span>
+                                <button
+                                    type="button"
+                                    className="col-span-2"
+                                    onClick={() => handleSort(key)}>
+                                    <span className="font-medium">
+                                        {resolveCase(key)}
+                                    </span>
+                                </button>
+                            </>)
+                        }
+                    </th>
+                ))}
+            </div>
+            {sortedStats.map((stat) => (<div key={stat.id}
+                className={
+                    `grid grid-cols-3 
+                                    text-sm 
+                                    hover:ring-2 hover:ring-[${accent.accent}] row-view-scale-up hover:rounded-full
+                                    even:bg-[${accent.foreground}] 
+                                    even:py-1 odd:bg-[${accent.background}]/50 
+                                    animate-row 
+                                    text-[${accent.text}]`
+                }>
+                <div className="grid grid-cols-2 text-center">
+                    <div className="text-right pr-3">
+                        {new Date(stat.date).toLocaleDateString("en-US", {
+                            weekday: "long"
+                        }).slice(0, 3)},
+                    </div>
+                    <div className="text-left">
+                        {new Date(stat.date).toLocaleDateString("en-GB", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric"
+                        })}
+                    </div>
+
+                </div>
+                <p>{stat.active}</p>
+                <div className="flex justify-center">
+                    {stat.star === null ? 'Not Rated' : <div className="flex gap-2">
+                        {Array.from({ length: 5 }, (_, index) => (
+                            <IconStar
+                                key={index}
+                                fill={index < stat.star ? `${accent.text}` : 'none'}
+                            />
+                        ))}
+                    </div>}
+                </div>
+            </div>
+            ))}
+            <div className={`grid grid-cols-3 bg-[${accent.header}] py-2 text-sm`}>
+                <p className="border-r">Date</p>
+                <p className="border-r">Active</p>
+                <p className="border-r">Star</p>
+            </div>
+        </div>
+        <p className={`text-left mt-24 border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent mb-5`}>PPL Split</p>
         <div className="grid grid-cols-4 gap-5">
             <div className={`grid grid-cols-1 font-semibold p-2 rounded-lg gap-2 shadow-lg`}>
                 <div className={`flex flex-col bg-[${accent.foreground}] rounded-t-lg`}>
@@ -251,15 +402,10 @@ export default function WorkoutPlan() {
                 {auth ? <IconUnlock /> : <IconLock />}
             </button>
         </div>
-        <div className={`grid grid-cols-2 items-center gap-10 ${auth ? 'blur-none' : 'blur-2xl'}`}>
-            <img src={Collage3} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage4} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage5} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage2} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage1} alt="Company Logo" width="600" className="rounded-xl" />
-        </div>
         {showAuthModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20">
+            <div
+            hidden = {showAuthWindow}
+                className="inset-0 z-50 flex items-center justify-center ">
                 <div className={`w-80 rounded-xl bg-[${accent.foreground}] p-6 shadow-xl`}>
                     <h3 className="text-lg font-semibold mb-4">
                         Authentication Required
@@ -273,6 +419,7 @@ export default function WorkoutPlan() {
                         onChange={handlePasscodeChange}
                         placeholder="CODE"
                         disabled={loading}
+                        autoFocus
                         className={`w-full rounded-lg p-3 text-center tracking-[1em] bg-[${accent.background}]/80 ring-2 ring-[${accent.header}]`}
                     />
 
@@ -296,5 +443,13 @@ export default function WorkoutPlan() {
                 </div>
             </div>
         )}
+        <div className={`grid grid-cols-2 items-center gap-10 ${auth ? 'blur-none' : 'blur-2xl'}`}>
+            <img src={Collage6} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage3} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage4} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage5} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage2} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage1} alt="Company Logo" width="600" className="rounded-xl" />
+        </div>
     </div>
 }

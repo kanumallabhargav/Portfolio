@@ -6,8 +6,8 @@ import accentColors from "../themes/accentColors";
 
 export default function History() {
     const [history, setHistory] = useState([]);
-    const {theme} = useTheme();
-    const {accentColor} = useAccentColor();
+    const { theme } = useTheme();
+    const { accentColor } = useAccentColor();
     const accent = accentColors[accentColor][theme];
 
     useEffect(() => {
@@ -31,7 +31,12 @@ export default function History() {
                 <p className="border-r">Remaining Loss<p className={`text-sm text-[${accent.text}] font-light`}>kg</p></p>
                 <p>ETA<p className={`text-sm text-[${accent.text}] font-light`}>days</p></p>
             </div>
-            {history.map((hist) => (<div key={hist.id} className={`grid grid-cols-5 even:bg-[${accent.foreground}] even:py-1 animate-row`}>
+            {history.map((hist) => (<div key={hist.id} className={
+                `grid grid-cols-5 
+                even:bg-[${accent.foreground}] even:py-1
+                hover:ring-2 hover:ring-[${accent.accent}] row-view-scale-up hover:rounded-full
+                animate-row`
+            }>
                 <div className="grid grid-cols-2 text-center">
                     <div className="text-right pr-3">
                         {new Date(hist.statDate).toLocaleDateString("en-US", {
