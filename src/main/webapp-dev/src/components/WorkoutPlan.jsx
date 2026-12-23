@@ -273,7 +273,6 @@ export default function WorkoutPlan() {
                         onChange={handlePasscodeChange}
                         placeholder="CODE"
                         disabled={loading}
-                        autoFocus
                         className={`w-full rounded-lg p-3 text-center tracking-[1em] bg-[${accent.background}]/80 ring-2 ring-[${accent.header}]`}
                     />
 
@@ -289,7 +288,7 @@ export default function WorkoutPlan() {
 
                     <button
                         onClick={handleCancel}
-                        className={`mt-5 w-[10.5rem] rounded-lg bg-auth-cancel-button p-2 ring-2 ring-[${accent.header}]`}
+                        className={`mt-5 w-[10.5rem] rounded-full bg-auth-cancel-button p-2 ring-2 ring-[${accent.header}]`}
                     >
                         <span className="text-white font-semibold px-1">Cancel</span>
                     </button>

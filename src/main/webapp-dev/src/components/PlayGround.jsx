@@ -1139,7 +1139,9 @@ export default function PlayGround() {
         <IconGym theme={accent.text} />
       </div>
 
-     
+     <div className="">
+      <button className="w-fit py-2 px-5 bg-purple-500 rounded-full mt-12 shadow-light">Click this shit nigga</button>
+     </div>
     </>
   )
 }
