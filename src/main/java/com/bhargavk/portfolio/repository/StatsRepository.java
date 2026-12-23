@@ -78,4 +78,7 @@ public interface StatsRepository extends JpaRepository<Stats, Long> {
 
     @Query("SELECT s.statDate, s.active FROM Stats s WHERE s.statDate >= :date")
     List<ActiveLoadDTO> getActiveLoad(@Param("date") LocalDate date);
+
+    @Query("SELECT s.statDate, s.active, s.star FROM Stats s")
+    List<ActiveLoadHistoryDTO> getActiveLoadHistory();
 }

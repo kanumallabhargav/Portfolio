@@ -1,5 +1,6 @@
 package com.bhargavk.portfolio.controller;
 
+import com.bhargavk.portfolio.dto.ActiveLoadHistoryDTO;
 import com.bhargavk.portfolio.dto.AddStatRequestDTO;
 import com.bhargavk.portfolio.dto.StatsDTO;
 import com.bhargavk.portfolio.service.HistoryService;
@@ -37,5 +38,12 @@ public class StatsController {
     @GetMapping("/getNewTfl")
     public String getNewTFL() {
         return statsService.calculateNewTFL();
+    }
+
+    @GetMapping("/active-load-history")
+    public ResponseEntity<List<ActiveLoadHistoryDTO>> getActiveLoadHistory() {
+        return ResponseEntity.status(HttpStatus.OK).body(
+                statsService.getActiveLoadHistory()
+        );
     }
 }
