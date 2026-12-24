@@ -39,3 +39,4 @@
 - ~~Sortable daily active load table in workouts~~
 - Investigate performance issues
 - ~~Number of days on each star~~
+- Redesign Profile page but keep the original
