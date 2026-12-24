@@ -435,3 +435,37 @@ input[type="date"] {
 .row-view-scale-up:hover {
     scale: 1.01;
 }
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    background: linear-gradient(to right, var(--blue), var(--purple));
+    box-shadow: inset 1px 0 0 #ffffff59,
+        inset -2px 0 0 #0003,
+        1px 0 2px #0006,
+        8px 0 24px -6px #5b5bf099;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #68a4f8;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: #3b83f6a8;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+    background: red;
+}
