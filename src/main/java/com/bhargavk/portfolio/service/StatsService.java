@@ -1,6 +1,7 @@
 package com.bhargavk.portfolio.service;
 
 import com.bhargavk.portfolio.dto.ActiveLoadHistoryDTO;
+import com.bhargavk.portfolio.dto.ActiveLoadMetricsDTO;
 import com.bhargavk.portfolio.dto.AddStatRequestDTO;
 import com.bhargavk.portfolio.dto.StatsDTO;
 import com.bhargavk.portfolio.entity.Stats;
@@ -78,5 +79,9 @@ public class StatsService {
 
     public List<ActiveLoadHistoryDTO> getActiveLoadHistory() {
         return statsRepository.getActiveLoadHistory();
+    }
+
+    public ActiveLoadMetricsDTO getActiveLoadMetrics() {
+        return statsRepository.getActiveLoadMetrics();
     }
 }

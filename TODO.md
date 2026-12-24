@@ -38,3 +38,4 @@
 - ~~Calendar icons~~
 - ~~Sortable daily active load table in workouts~~
 - Investigate performance issues
+- ~~Number of days on each star~~

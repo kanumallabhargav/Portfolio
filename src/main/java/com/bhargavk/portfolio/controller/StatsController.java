@@ -1,6 +1,7 @@
 package com.bhargavk.portfolio.controller;
 
 import com.bhargavk.portfolio.dto.ActiveLoadHistoryDTO;
+import com.bhargavk.portfolio.dto.ActiveLoadMetricsDTO;
 import com.bhargavk.portfolio.dto.AddStatRequestDTO;
 import com.bhargavk.portfolio.dto.StatsDTO;
 import com.bhargavk.portfolio.service.HistoryService;
@@ -44,6 +45,13 @@ public class StatsController {
     public ResponseEntity<List<ActiveLoadHistoryDTO>> getActiveLoadHistory() {
         return ResponseEntity.status(HttpStatus.OK).body(
                 statsService.getActiveLoadHistory()
+        );
+    }
+
+    @GetMapping("/active-load-metrics")
+    public ResponseEntity<ActiveLoadMetricsDTO> getActiveLoadMetrics() {
+        return ResponseEntity.status(HttpStatus.OK).body(
+                statsService.getActiveLoadMetrics()
         );
     }
 }

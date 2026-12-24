@@ -81,4 +81,17 @@ public interface StatsRepository extends JpaRepository<Stats, Long> {
 
     @Query("SELECT s.statDate, s.active, s.star FROM Stats s")
     List<ActiveLoadHistoryDTO> getActiveLoadHistory();
+
+    @Query("""
+    SELECT NEW com.bhargavk.portfolio.dto.ActiveLoadMetricsDTO(
+        MAX(s.active),
+        SUM(CASE WHEN s.star = 1 THEN 1 ELSE 0 END),
+        SUM(CASE WHEN s.star = 2 THEN 1 ELSE 0 END),
+        SUM(CASE WHEN s.star = 3 THEN 1 ELSE 0 END),
+        SUM(CASE WHEN s.star = 4 THEN 1 ELSE 0 END),
+        SUM(CASE WHEN s.star = 5 THEN 1 ELSE 0 END)
+    )
+    FROM Stats s
+""")
+    ActiveLoadMetricsDTO getActiveLoadMetrics();
 }
