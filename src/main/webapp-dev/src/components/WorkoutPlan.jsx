@@ -36,6 +36,7 @@ export default function WorkoutPlan() {
     const [loading, setLoading] = useState(false);
     const [authError, setAuthError] = useState(false);
     const [stats, setStats] = useState([]);
+    const [activeloadMetrics, setActiveLoadMetrics] = useState([]);
     const [showAuthWindow, setShowAuthWindow] = useState(false);
     const [sortConfig, setSortConfig] = useState({
         key: "date",
@@ -52,6 +53,17 @@ export default function WorkoutPlan() {
                 console.error(error);
             });
     }, []);
+
+    useEffect(() => {
+        axios
+            .get("http://localhost:8080/api/stats/active-load-metrics")
+            .then((response) => {
+                setActiveLoadMetrics(response.data);
+            })
+            .catch((error) => {
+                console.error(error);
+            })
+    }, [])
 
     const handleAuth = () => {
         if (auth) {
@@ -166,6 +178,74 @@ export default function WorkoutPlan() {
 
     return <div className="text-center select-none">
         <p className={`text-left border-l-4 pl-2 border-l-red-400/40 text-4xl bg-gradient-to-r py-2 from-[${accent.foreground}] to-transparent mb-5`}>Daily Active Load</p>
+        <div className="grid grid-cols-6 mb-3 gap-2">
+            <div className={`grid grid-cols-1 font-semibold bg-[${accent.foreground}] py-5 rounded-lg shadow-2xl`}>
+                <p className={`text-center text-[${accent.text}]/70 text-xl`}>Performance PR</p>
+                <p className={`text-center text-4xl text-[${accent.text}]`}>
+                    {activeloadMetrics.bestActive}
+                </p>
+            </div>
+            <div className={`grid grid-cols-1 font-semibold bg-[${accent.foreground}] py-5 rounded-lg shadow-2xl`}>
+                <p className={`text-center text-[${accent.text}]/70 text-xl`}>
+                <span className="flex justify-center">
+                    <IconStar fill={accent.text} />
+                </span>
+                </p>
+                <p className={`text-center text-4xl text-[${accent.text}]`}>
+                    {activeloadMetrics.star1}
+                </p>
+            </div>
+            <div className={`grid grid-cols-1 font-semibold bg-[${accent.foreground}] py-5 rounded-lg shadow-2xl`}>
+                <p className={`text-center text-[${accent.text}]/70 text-xl`}>
+                <span className="flex justify-center">
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                </span>
+                </p>
+                <p className={`text-center text-4xl text-[${accent.text}]`}>
+                    {activeloadMetrics.star2}
+                </p>
+            </div>
+            <div className={`grid grid-cols-1 font-semibold bg-[${accent.foreground}] py-5 rounded-lg shadow-2xl`}>
+                <p className={`text-center text-[${accent.text}]/70 text-xl`}>
+                <span className="flex justify-center">
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                </span>
+                </p>
+                <p className={`text-center text-4xl text-[${accent.text}]`}>
+                    {activeloadMetrics.star3}
+                </p>
+            </div>
+            <div className={`grid grid-cols-1 font-semibold bg-[${accent.foreground}] py-5 rounded-lg shadow-2xl`}>
+                <p className={`text-center text-[${accent.text}]/70 text-xl`}>
+                <span className="flex justify-center">
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                </span>
+                </p>
+                <p className={`text-center text-4xl text-[${accent.text}]`}>
+                    {activeloadMetrics.star4}
+                </p>
+            </div>
+            <div className={`grid grid-cols-1 font-semibold bg-[${accent.foreground}] py-5 rounded-lg shadow-2xl`}>
+                <p className={`text-center text-[${accent.text}]/70 text-xl`}>
+                <span className="flex justify-center">
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                    <IconStar fill={accent.text} />
+                </span>
+                </p>
+                <p className={`text-center text-4xl text-[${accent.text}]`}>
+                    {activeloadMetrics.star5}
+                </p>
+            </div>
+        </div>
         <div className="grid grid-cols-1 gap-2 text-center shadow-xl">
             <div className={`grid grid-cols-3 bg-[${accent.header}] py-2`}>
                 {["date", "active", "star"].map((key) => (
@@ -404,7 +484,7 @@ export default function WorkoutPlan() {
         </div>
         {showAuthModal && (
             <div
-            hidden = {showAuthWindow}
+                hidden={showAuthWindow}
                 className="inset-0 z-50 flex items-center justify-center ">
                 <div className={`w-80 rounded-xl bg-[${accent.foreground}] p-6 shadow-xl`}>
                     <h3 className="text-lg font-semibold mb-4">
