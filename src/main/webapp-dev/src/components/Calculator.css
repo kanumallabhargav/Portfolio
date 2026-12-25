@@ -1,0 +1,55 @@
+.calculator {
+    width: 18rem;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #1c1c1c;
+}
+
+.calculator-display {
+    color: #ffffff;
+    font-size: 2.5rem;
+    text-align: right;
+    padding: 20px;
+    background-color: #1c1c1c;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calculator-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #333;
+}
+
+.calculator-keypad button {
+    border: none;
+    padding: 20px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    background-color: #505050;
+    color: #ffffff;
+    transition: background-color 0.15s;
+}
+
+.calculator-keypad button:active {
+    opacity: 0.8;
+}
+
+.calculator-keypad .key-func {
+    background-color: #d4d4d2;
+    color: #1c1c1c;
+}
+
+.calculator-keypad .key-op {
+    background-color: #ff9500;
+    color: #ffffff;
+}
+
+.calculator-keypad .key-zero {
+    grid-column: span 2;
+    text-align: left;
+    padding-left: 28px;
+}

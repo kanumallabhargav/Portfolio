@@ -6,6 +6,7 @@ import accentColors from "../themes/accentColors";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
 import { IconFailure, IconCalc, IconGym, IconCharts } from "../assets/static/Icons";
+import Calculator from "./Calculator";
 
 export default function PlayGround() {
   const { theme } = useTheme();
@@ -1139,8 +1140,12 @@ export default function PlayGround() {
         <IconGym theme={accent.text} />
       </div>
 
-     <div className="">
+     <div className="mt-12">
       <button className="w-fit py-2 px-5 bg-purple-500 rounded-full mt-12 shadow-light">Click this shit nigga</button>
+     </div>
+
+     <div className="mt-12 flex">
+      <Calculator />
      </div>
     </>
   )
