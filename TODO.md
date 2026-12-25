@@ -40,3 +40,4 @@
 - Investigate performance issues
 - ~~Number of days on each star~~
 - Redesign Profile page but keep the original
+- ~~Calculator on the header~~

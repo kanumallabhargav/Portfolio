@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { IconUpArrow, IconDownArrow, IconSettings, IconSun, IconMoon } from '../assets/static/Icons'
+import { IconUpArrow, IconDownArrow, IconSettings, IconSun, IconMoon, IconCalc } from '../assets/static/Icons'
 import Logo from '../assets/static/logo.png';
 import LogoDark from '../assets/static/logo-dark.png';
 import SettingsMenu from './SettingsMenu';
@@ -7,9 +7,11 @@ import { useTheme } from '../context/ThemeContext';
 import { useAccentColor } from '../context/AccentColorContext';
 import accentColors from '../themes/accentColors';
 import { useGrade } from '../context/GlassContext';
+import CalcMenu from './CalcMenu';
 
 export default function Header() {
     const [showMenu, setShowMenu] = useState(false)
+    const [showCalc, setShowCalc] = useState(false)
     const { theme } = useTheme();
     const { accentColor } = useAccentColor();
     const accent = accentColors[accentColor][theme];
@@ -28,7 +30,7 @@ export default function Header() {
             const data = await response.json();
             setTemperature(data.current.temperature_2m);
             setFeelsLike(data.current.apparent_temperature);
-            setIsDay(data.is_day);
+            setIsDay(data.current.is_day);
         };
 
         fetchWeather();
@@ -53,6 +55,10 @@ export default function Header() {
         setRotate(prev => !prev);
     }
 
+    const handleCalcClick = () => {
+        setShowCalc(!showCalc);
+    }
+
     return <div
         className={`font-semibold
                     mx-12 mt-3 px-10 h-8
@@ -64,16 +70,17 @@ export default function Header() {
         <span className='mt-1'>
             <img src={theme === 'light' ? LogoDark : Logo} alt="Company Logo" width="190" />
         </span>
-        <div className='flex gap-2'>
+        <div className='flex gap-2 text-sm items-center'>
             <p className={`weather-font text-[${accent.text}]/50 mr-24`}>ॐ</p>
             <p className={`weather-font text-[${accent.text}]`}>Hyderabad</p>
-            <span className='pl-3 my-auto'>{isDay ? <IconSun theme={accent.text}/> : <IconMoon theme={accent.text}/>}</span>
+            <span className='pl-3 my-auto'>{isDay ? <IconSun theme={accent.text} /> : <IconMoon theme={accent.text} />}</span>
             <p className={`text-[${accent.text}]`}><span className={`text-[${accent.text}]/70`}>Current: </span>{temperature}&deg;C</p>
             <p className={`text-[${accent.text}]`}>/</p>
             <p className={`text-[${accent.text}]`}><span className={`text-[${accent.text}]/70`}>Feels Like: </span>{feelsLike}&deg;C</p>
             <p className={`weather-font text-[${accent.text}]/50 ml-24`}>ॐ</p>
         </div>
         <div className='pt-1.5'>
+
             <button className={`mr-1.5
                         hover:bg-[${accent.accent}]/30 active:bg-[${accent.accent}]/20
                         rounded-full p-0.5`}
@@ -88,6 +95,12 @@ export default function Header() {
                 <IconDownArrow theme={accent.text} />
             </button>
             <button
+                className={`${showCalc ? `bg-[${accent.accent}]/30` : undefined} ml-5 rounded-full mr-2`}
+                onClick={handleCalcClick}
+            >
+                <IconCalc theme={accent.text} />
+            </button>
+            <button
                 className={`${showMenu ? `bg-[${accent.accent}]/30` : undefined} ml-5 rounded-full`}
                 onClick={handleSettingsClick}
             >
@@ -95,5 +108,6 @@ export default function Header() {
             </button>
             <SettingsMenu showMenu={showMenu} />
         </div>
+        <CalcMenu showMenu={showCalc} />
     </div>
 }
