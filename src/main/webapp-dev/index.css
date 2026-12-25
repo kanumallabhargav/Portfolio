@@ -436,8 +436,12 @@ input[type="date"] {
     scale: 1.01;
 }
 
+.button-scale-up {
+    scale: 1.2;
+}
+
 ::-webkit-scrollbar {
-    width: 12px;
+    width: 18px;
     height: 8px;
 }
 
@@ -447,7 +451,7 @@ input[type="date"] {
 
 ::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    border: 2px solid transparent;
+    border: 2px solid var(--blue);
     background-clip: content-box;
     background: linear-gradient(to right, var(--blue), var(--purple));
     box-shadow: inset 1px 0 0 #ffffff59,
