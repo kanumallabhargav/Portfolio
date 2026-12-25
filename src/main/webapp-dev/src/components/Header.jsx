@@ -95,16 +95,16 @@ export default function Header() {
                 <IconDownArrow theme={accent.text} />
             </button>
             <button
-                className={`${showCalc ? `bg-[${accent.accent}]/30` : undefined} ml-5 rounded-full mr-2`}
+                className={`${showCalc ? `bg-[${accent.accent}] py-1 button-scale-up` : undefined} ml-5 rounded-t-full`}
                 onClick={handleCalcClick}
             >
-                <IconCalc theme={accent.text} />
+                <IconCalc theme={showCalc ? accent.textInvert : accent.text} />
             </button>
             <button
-                className={`${showMenu ? `bg-[${accent.accent}]/30` : undefined} ml-5 rounded-full`}
+                className={`${showMenu ? `bg-[${accent.accent}] py-1 button-scale-up` : undefined} ml-5 rounded-t-full`}
                 onClick={handleSettingsClick}
             >
-                <IconSettings theme={accent.text} />
+                <IconSettings theme={showMenu ? accent.textInvert : accent.text} />
             </button>
             <SettingsMenu showMenu={showMenu} />
         </div>
