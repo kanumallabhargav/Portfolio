@@ -8,6 +8,7 @@ import Collage3 from '../assets/static/Collage3.jpeg'
 import Collage4 from '../assets/static/Collage4.jpeg'
 import Collage5 from '../assets/static/Collage5.jpeg'
 import Collage6 from '../assets/static/Collage6.jpeg'
+import Collage7 from '../assets/static/Collage7.jpeg'
 import {
     useState,
     useMemo,
@@ -524,12 +525,13 @@ export default function WorkoutPlan() {
             </div>
         )}
         <div className={`grid grid-cols-2 items-center gap-10 ${auth ? 'blur-none' : 'blur-2xl'}`}>
-            <img src={Collage6} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage3} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage4} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage5} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage2} alt="Company Logo" width="600" className="rounded-xl" />
-            <img src={Collage1} alt="Company Logo" width="600" className="rounded-xl" />
+            <img src={Collage7} alt="Trans" width="600" className="rounded-xl" />
+            <img src={Collage5} alt="Trans" width="600" className="rounded-xl" />
+            <img src={Collage6} alt="Trans" width="600" className="rounded-xl" />
+            <img src={Collage3} alt="Trans" width="600" className="rounded-xl" />
+            <img src={Collage4} alt="Trans" width="600" className="rounded-xl" />
+            <img src={Collage2} alt="Trans" width="600" className="rounded-xl" />
+            <img src={Collage1} alt="Trans" width="600" className="rounded-xl" />
         </div>
     </div>
 }

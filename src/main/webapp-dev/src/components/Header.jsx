@@ -64,12 +64,12 @@ export default function Header() {
                     mx-12 mt-3 px-10 h-8
                     rounded-full
                     fixed top-0 inset-x-0 z-50
-                    flex items-center text-xl justify-between
+                    flex items-center justify-between
                     ${grade === `fg` ? `bg-[${accent.header}]/80 backdrop-blur-sm` : 'liquid-glass'}`}
     >
-        <span className='mt-1'>
+        <div className='w-48'>
             <IconLogo theme={theme} />
-        </span>
+        </div>
         <div className='flex gap-2 text-sm items-center'>
             <p className={`weather-font text-[${accent.text}]/50 mr-24`}>ॐ</p>
             <p className={`weather-font text-[${accent.text}]`}>Hyderabad</p>
