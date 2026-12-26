@@ -381,7 +381,7 @@ export const IconCalendar = () => {
 export const IconLogo = ({theme}) => {
     return (
         <svg xmlns="http://www.w3.org/2000/svg"
-            width="500" height="30" viewBox="0 10 560 120">
+            width="400" height="30" viewBox="0 10 1560 120">
             <defs>
                 <linearGradient id="cyanTeal"
                     x1="0" y1="0" x2="1" y2="1">
