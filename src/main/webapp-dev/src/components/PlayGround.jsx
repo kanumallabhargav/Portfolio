@@ -5,7 +5,7 @@ import { useAccentColor } from "../context/AccentColorContext";
 import accentColors from "../themes/accentColors";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
-import { IconFailure, IconCalc, IconGym, IconCharts } from "../assets/static/Icons";
+import { IconFailure, IconCalc, IconGym, IconCharts, IconLogo } from "../assets/static/Icons";
 import Calculator from "./Calculator";
 
 export default function PlayGround() {
@@ -1146,6 +1146,10 @@ export default function PlayGround() {
 
      <div className="mt-12 flex">
       <Calculator />
+     </div>
+
+     <div className="mt-12">
+      <IconLogo theme={theme}/>
      </div>
     </>
   )

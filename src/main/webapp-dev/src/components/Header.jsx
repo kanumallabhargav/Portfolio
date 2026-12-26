@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { IconUpArrow, IconDownArrow, IconSettings, IconSun, IconMoon, IconCalc } from '../assets/static/Icons'
+import { IconUpArrow, IconDownArrow, IconSettings, IconSun, IconMoon, IconCalc, IconLogo } from '../assets/static/Icons'
 import Logo from '../assets/static/logo.png';
 import LogoDark from '../assets/static/logo-dark.png';
 import SettingsMenu from './SettingsMenu';
@@ -68,7 +68,7 @@ export default function Header() {
                     ${grade === `fg` ? `bg-[${accent.header}]/80 backdrop-blur-sm` : 'liquid-glass'}`}
     >
         <span className='mt-1'>
-            <img src={theme === 'light' ? LogoDark : Logo} alt="Company Logo" width="190" />
+            <IconLogo theme={theme} />
         </span>
         <div className='flex gap-2 text-sm items-center'>
             <p className={`weather-font text-[${accent.text}]/50 mr-24`}>ॐ</p>

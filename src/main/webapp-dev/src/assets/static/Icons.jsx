@@ -377,3 +377,36 @@ export const IconCalendar = () => {
         </svg>
     )
 }
+
+export const IconLogo = ({theme}) => {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg"
+            width="500" height="30" viewBox="0 10 560 120">
+            <defs>
+                <linearGradient id="cyanTeal"
+                    x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#42E8F5" />
+                    <stop offset="100%" stop-color="#16B89C" />
+                </linearGradient>
+            </defs>
+            <rect x="8" y="12" width="96" height="96"
+                rx="25" fill="#142D35"
+                stroke={theme === 'dark' ? '#CCCCCC' : '#24545A'} stroke-width="1.5" />
+            <path d="M29 43 L49 60 L29 77
+           M54 77 H76"
+                fill="none"
+                stroke="url(#cyanTeal)"
+                stroke-width="8.5"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            <text x="125" y="95"
+                font-family="Orbitron, Rajdhani, sans-serif"
+                font-size="89"
+                font-weight="600"
+                letter-spacing="1"
+                fill={theme === 'dark' ? '#fff' : '#383838'}>Portfolio </text>
+                <circle cx="520" cy="87" r="8.8"
+          fill={theme === 'dark' ? '#16B89C' : '#05332C'}/>
+        </svg>
+    )
+}
