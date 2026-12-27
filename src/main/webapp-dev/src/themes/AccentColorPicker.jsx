@@ -5,7 +5,7 @@ export default function AccentColorPicker() {
     const {accentColor, changeAccentColor} = useAccentColor();
 
     return (
-        <div className="mt-2 grid grid-cols-4 gap-3 shadow-inner rounded-lg  p-2">
+        <div className="mt-2 grid grid-cols-4 gap-3 inset-shadow rounded-lg p-2 ">
             {Object.entries(accentColors).map(([key, color]) => (
                 <button
                     key={key}
