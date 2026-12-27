@@ -71,7 +71,7 @@ export default function Calculator() {
     };
 
     return (
-        <div className="calculator">
+        <div className="calculator opacity-90">
             <div className="calculator-display">{display}</div>
             <div className="calculator-keypad">
                 <button className="key-func" onClick={clearAll}>AC</button>

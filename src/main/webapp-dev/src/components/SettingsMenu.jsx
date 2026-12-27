@@ -3,6 +3,7 @@ import { useGrade } from '../context/GlassContext'
 import AccentColorPicker from '../themes/AccentColorPicker';
 import accentColors from '../themes/accentColors';
 import { useAccentColor } from '../context/AccentColorContext';
+import { IconSwatch } from '../assets/static/Icons';
 
 export default function SettingsMenu({ showMenu }) {
     const { theme, toggleTheme } = useTheme();
@@ -57,10 +58,17 @@ export default function SettingsMenu({ showMenu }) {
                     Liquid Glass
                 </button>
             </div>
-            <div className='col-span-2 mt-5 mb-3'>
-                <p className='text-sm select-none'>Accent Colour</p>
+            <div className='col-span-2 mt-10 mb-3'>
+                <p className='text-sm select-none flex gap-2 justify-center'>
+                    <span>
+                        <IconSwatch theme={accent.text} />
+                    </span>
+                    Accent Colour
+                </p>
             </div>
+            <div className={theme === 'dark' ? `bg-[${accent.foreground}] rounded-lg` : `bg-[${accent.background}]`}>
             <AccentColorPicker />
+            </div>
         </div>
     )
 }

@@ -42,3 +42,5 @@
 - Redesign Profile page but keep the original
 - ~~Calculator on the header~~
 - ~~Redesign Portfolio logo~~
+- Replace Browser Tab Logo
+- Save average gain and average spent in new cols in weekly metrics table -- auto update at the end of the week
