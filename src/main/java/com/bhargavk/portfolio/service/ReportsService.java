@@ -75,6 +75,9 @@ public class ReportsService {
         Map<String, String> requiredWeekDates = DateUtils.getWeekInfo(DateUtils.getCurrentWeek());
         LocalDate startDate = LocalDate.parse(requiredWeekDates.get(Constants.MONDAY));
 
+        if(DateUtils.getCurrentWeek() == 53)
+            startDate = LocalDate.parse("2026-12-28");
+
         int currentDividend = statsRepository.getCurrentWeekDividend(startDate);
         int currentLimit = (Constants.WEEKLY_LIMIT / 7) * currentDividend;
         int currentGain = statsRepository.getWeeklyGain(startDate) == null ? 0 : statsRepository.getWeeklyGain(startDate);
@@ -128,17 +131,20 @@ public class ReportsService {
     }
 
     public CurrentMonthOverviewDTO getCurrentMonthProgress() {
-        int currentGain = statsRepository.getWeeklyGain(DateUtils.getFirstDayOfCurrentMonth());
+        Integer currentGain = statsRepository.getWeeklyGain(DateUtils.getFirstDayOfCurrentMonth());
+        Integer currentSpent = statsRepository.getWeeklySpent(DateUtils.getFirstDayOfCurrentMonth());
         return new CurrentMonthOverviewDTO(
-                currentGain,
-                statsRepository.getWeeklySpent(DateUtils.getFirstDayOfCurrentMonth()),
-                (Constants.DAILY_LIMIT_VALUE * DateUtils.getTotalDays(DateUtils.getCurrentDate())) - currentGain
+                currentGain == null ? 0 : currentGain,
+                currentSpent == null ? 0 : currentSpent,
+                (Constants.DAILY_LIMIT_VALUE * DateUtils.getTotalDays(DateUtils.getCurrentDate())) - (currentGain == null ? 0 : currentGain)
         );
     }
 
     @Transactional
     public void updateMonthlyReport() {
-        if (DateUtils.getCurrentDate().getDayOfMonth() != 1) {
+
+        if (DateUtils.getCurrentDate().getDayOfMonth() != 1
+                        || monthlyStatsRepository.isPreviousMonthUpdated(DateUtils.resolveMonthFormat()) > 0) {
             log.info("Monthly stats will be updated at the start of a new month");
             return;
         }
